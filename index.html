@@ -132,10 +132,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .box h2{font-size:clamp(26px,calc(var(--sh,390px)*.095),38px);line-height:1;font-weight:400}.box p{margin:6px 0;font-size:15px}.box .fs{font-size:clamp(34px,calc(var(--sh,390px)*.13),52px);line-height:1.1;color:var(--sun)}
 .st{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 16px;font-size:15px;margin:4px auto;max-width:330px}.st b:nth-child(3n+1){text-align:right}.st b:nth-child(3n){text-align:left}
 .how{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--sh,390px)*.017) 14px;text-align:left;font-size:clamp(13px,calc(var(--sh,390px)*.04),17px);line-height:1.25;margin:calc(var(--sh,390px)*.03) 4px}.how b{color:var(--sun)}
+#joy,#act{transition:opacity .18s}#joy.see,#act.see{opacity:.34}
 </style>
 <div id="menu" class="scr">
  <svg class="wave" viewBox="0 0 1600 200" preserveAspectRatio="none"><path fill="#fff" opacity=".13" d="M0 120C200 40 260 40 400 100S640 190 800 120 1060 40 1200 100 1440 190 1600 120V200H0z"/><path fill="none" stroke="#fff" stroke-width="2" opacity=".5" d="M0 100C200 180 260 160 400 90S640 30 800 100 1060 160 1200 90 1440 30 1600 100"/></svg>
- <h1 class="ttl h">Bola<em>Petang</em></h1><div style="position:absolute;left:calc(20px + var(--sl));bottom:calc(12px + var(--sb));font-weight:700;font-size:13px;text-shadow:0 1px 3px #000">Versi 5.1</div><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button>
+ <h1 class="ttl h">Bola<em>Petang</em></h1><div style="position:absolute;left:calc(20px + var(--sl));bottom:calc(12px + var(--sb));font-weight:700;font-size:13px;text-shadow:0 1px 3px #000">Versi 5.2</div><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button>
  <div class="pnl">
   <div class="row" data-o="mode"><span>Mod</span><button>◀</button><div class="v h"></div><button>▶</button></div>
   <div class="row" data-o="me"><span>Pasukan</span><button>◀</button><div class="v h"></div><button>▶</button></div>
@@ -3017,10 +3018,10 @@ const {sin,cos,abs,min,max,hypot,atan2,random:rnd,PI,sign,sqrt,exp,acos,asin}=Ma
 const clamp=(v,a,b)=>v<a?a:v>b?b:v, lerp=(a,b,t)=>a+(b-a)*t, dist=(a,b)=>hypot(a.x-b.x,a.z-b.z), smooth=t=>t*t*(3-2*t), wrap=a=>atan2(sin(a),cos(a));
 
 /* ---------- tuning: change these to change the feel ---------- */
-const CAM={fov:28,pitch:32,yaw:0,      // degrees: lens, elevation, diagonal angle
+const CAM={fov:28,pitch:38,yaw:0,      // degrees: lens, elevation, diagonal angle
  lean:0,zoom:.87,travel:1.2,ahead:.35,  // follow camera: closeness (1 = whole court), how far it slides, how much it looks ahead of the ball
  goalZoom:.78,smooth:2.1,zoomSmooth:1.5, // closer for a goal; higher smooth = quicker to follow
- side:.975,top:.84,bottom:.46};         // share of the screen the court may fill (bottom is kept clear for the controls)          // how much of the screen players may use
+ side:.975,top:.8,bottom:.8,middle:.03};         // share of the screen the court may fill (bottom is kept clear for the controls)          // how much of the screen players may use
 const MOVE={walk:1.4,jog:2.7,run:4.4,sprint:5.9,accel:15.5,brake:17,ball:.88,ballSprint:.92,stance:.78,turnSlow:9.5,turnFast:5};
 const KICK={ // tc = time from button to boot meeting ball, te = end of follow-through, P = size of the swing
  pass:{tc:.13,te:.36,P:.45},long:{tc:.22,te:.5,P:.8},quick:{tc:.12,te:.36,P:.6},close:{tc:.15,te:.38,P:.5},
@@ -3227,7 +3228,7 @@ const FIT=1.0277,LX=.0884*FIT,HIP=.92,THI=.3991*FIT,SHI=.3966*FIT,ANK=.0995*FIT;
 const BONES=[[-1,0,.95,0],[0,0,1.05,0],[1,0,1.27,-.012],[2,0,1.585,-.004],...[[1,2],[-1,2]].flatMap(([q,p],i)=>[[p,q*.2104*FIT,1.4281*FIT,-.026],[4+i*3,q*.2189*FIT,1.1424*FIT,-.026],[5+i*3,q*.2189*FIT,.8715*FIT,-.026]]),...[1,-1].flatMap((q,i)=>[[0,q*LX,HIP,0],[10+i*3,q*LX,.4961*FIT,0],[11+i*3,q*LX,ANK,0]])];
 /* unpacks a stored model: positions, texture coordinates, normals, bone numbers and weights */
 const GC={};function model(k){if(GC[k])return GC[k];const[n,t,s]=PK.g[k],b=Uint8Array.from(atob(s),c=>c.charCodeAt(0)),d=b.buffer;let o=0;const P=new Float32Array(n*3),U=new Float32Array(n*2),a=new Int16Array(d.slice(o,o+=n*6)),u=new Int16Array(d.slice(o,o+=n*4)),N=new Int8Array(d.slice(o,o+=n*3)),I=new Uint8Array(d.slice(o,o+=n*4)),Wt=new Uint8Array(d.slice(o,o+=n*4)),X=new Uint16Array(d.slice(o,o+t*6));for(let i=0;i<n*3;i++)P[i]=a[i]/10000*FIT;for(let i=0;i<n*2;i++)U[i]=u[i]/16384;
- const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(P,3));g.setAttribute('uv',new T3.BufferAttribute(U,2));g.setAttribute('normal',new T3.BufferAttribute(N,3,true));g.setAttribute('skinIndex',new T3.BufferAttribute(new Uint16Array(I),4));g.setAttribute('skinWeight',new T3.BufferAttribute(Wt,4,true));g.setIndex(new T3.BufferAttribute(X,1));return GC[k]=g}
+ const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(P,3));g.setAttribute('uv',new T3.BufferAttribute(U,2));g.setAttribute('normal',new T3.BufferAttribute(Float32Array.from(N,v=>v/127),3));g.setAttribute('skinIndex',new T3.BufferAttribute(new Uint16Array(I),4));g.setAttribute('skinWeight',new T3.BufferAttribute(Float32Array.from(Wt,v=>v/255),4));g.setIndex(new T3.BufferAttribute(X,1));return GC[k]=g}
 /* pictures are stored in the page; each is decoded once, the first time it is needed */
 const TC={};let decoding=[];function pic(k,s,ty='jpeg'){if(TC[k])return TC[k];const im=new Image(),t=TC[k]=new T3.Texture(im);t.anisotropy=8;t.wrapS=t.wrapT=T3.RepeatWrapping;decoding.push(new Promise(r=>{im.onload=()=>{t.needsUpdate=true;r()};im.onerror=r}));im.src=`data:image/${ty};base64,`+s;return t}
 PK.pl.forEach(([h,b],n)=>{pic('b'+n,PK.body[n]);pic('h'+h,PK.head[h]);if(PK.hair[h])pic('o'+h,PK.hair[h],'webp')});
@@ -3687,16 +3688,17 @@ function camAxes(){const p=CAM.pitch*PI/180,y=CAM.yaw*PI/180;_b.set(sin(y)*cos(p
 function fit(list,tx,tz){const tv=Math.tan(cam.fov*PI/360),th=tv*cam.aspect;let D=0;for(const[x,y,z]of list){const X=x-tx,Z=z-tz,a=X*_r.x+Z*_r.z,b=X*_u.x+y*_u.y+Z*_u.z,c=X*_b.x+y*_b.y+Z*_b.z;D=max(D,abs(a)/(th*CAM.side)+c,b/(tv*(b>0?CAM.top:CAM.bottom))*(b>0?1:-1)+c)}return D}
 const COURT=[[-L-CAM.lean,1.2,-W],[L+CAM.lean,1.2,-W],[-L-CAM.lean,0,W],[L+CAM.lean,0,W],[-L-CAM.lean,GH,-GW],[L+CAM.lean,GH,-GW]];
 function camTarget(){camAxes();
- // full-court view: find the aim point that centres the court
- let bz=0,bd=1e9;for(let z=-4;z<=9;z+=.25){const d=fit(COURT,0,z);if(d<bd){bd=d;bz=z}}view.full=bd;view.cz=bz;{const Z=W-bz,tv=Math.tan(cam.fov*PI/360);view.low=-Z*_u.z/((bd-Z*_b.z)*tv)}}
+ // full-court view: the middle of the playing area sits at the middle of the screen
+ let z=0,d=30;for(let n=0;n<12;n++){d=fit(COURT,0,z);z=centre(d)}view.full=d;view.cz=z}
+/* how far forward to aim so the far and near touchlines are equally far from the middle of the screen */
+function centre(d){const tv=Math.tan(cam.fov*PI/360),y=(e,z)=>(e-z)*_u.z/((d-(e-z)*_b.z)*tv);let lo=-12,hi=12;for(let n=0;n<16;n++){const m=(lo+hi)/2;(y(-W,m)+y(W,m))/2<CAM.middle?lo=m:hi=m}return(lo+hi)/2}
 /* broadcast camera. It slides along the touchline on a damped spring: it starts and stops gently, never overshoots,
    and only travels far enough to bring the end being attacked fully into view. "Tetap" keeps the whole court still. */
 function moveCam(dt){const v=view,goalT=ph=='goal'&&scorer&&mode=='play',follow=!opt.cam&&mode!='menu';
  const zoom=follow?(goalT?CAM.goalZoom:CAM.zoom):1,lead=clamp(B.vx*CAM.ahead,-3,3),bx=goalT?scorer.x:clamp(B.x+lead,-L,L),lim=L*(1-zoom)*CAM.travel,tx=follow?bx/L*lim:0;
  const spring=(k,to,w)=>{const a=w*w*(to-v[k])-2*w*(v['v'+k]||0);v['v'+k]=(v['v'+k]||0)+a*dt;v[k]+=v['v'+k]*dt};
  if(!v.live||v.reset){v.live=1;v.reset=0;v.x=tx;v.k=zoom;v.vx=v.vk=0}else{spring('x',tx,CAM.smooth);spring('k',zoom,CAM.zoomSmooth)}
- // the near touchline keeps its place on the screen while zooming, so it never slides under the controls
- v.d=v.full*v.k;const tv=Math.tan(cam.fov*PI/360);{let lo=v.cz-6,hi=v.cz+6;for(let n=0;n<14;n++){const m=(lo+hi)/2,Z=W-m,b=Z*_u.z,c=Z*_b.z;-b/((v.d-c)*tv)>v.low?lo=m:hi=m}v.z=(lo+hi)/2}
+ v.d=v.full*v.k;v.z=centre(v.d);
  cam.position.set(v.x+_b.x*v.d,_b.y*v.d,v.z+_b.z*v.d);cam.lookAt(v.x,0,v.z)}
 
 /* ---------- drawing ---------- */
@@ -3731,7 +3733,7 @@ function hud(){txt($('#sc'),train?score[0]+' / '+stat.sh[0]:score[0]+' - '+score
  const m=B.own&&B.own.t==0||!B.own&&incoming();$('#pad').classList.toggle('def',!m);txt($('#bP span'),m?(passT>=0?pf?{up:'THRU',down:'HEEL',left:'CURVE',right:'CURVE'}[pf]:passT>.26?'LONG':'PASS':'PASS'):'SWITCH');txt($('#bS span'),m?(charge>=0&&fin?SWN[fin]:'SHOOT'):'TACKLE');
  const jh=hint2.on?1:0;if($('#hn').dataset.on!=jh)$('#hn').dataset.on=jh;if(jh)$('#hn').style.setProperty('--h',hint2.a.toFixed(2));
  // if someone else runs behind the controls, let them show through
- for(const Zn of ui.zones){let hit=0;for(const p of P){if(p.out)continue;v3.set(p.x,1,p.z).project(cam);const x=(v3.x+1)/2*SW,y=(1-v3.y)/2*SH;if(y>Zn.y&&(Zn.left?x<Zn.x:x>Zn.x))hit=1}Zn.el.classList.toggle('see',!!hit)}}
+ for(const Zn of ui.zones){let hit=0;for(const p of[B,...P]){if(p.out)continue;v3.set(p.x,p===B?B.y:1,p.z).project(cam);const x=(v3.x+1)/2*SW,y=(1-v3.y)/2*SH;if(y>Zn.y&&(Zn.left?x<Zn.x:x>Zn.x))hit=1}Zn.el.classList.toggle('see',!!hit)}}
 
 /* ---------- layout and loop ---------- */
 const ui={u:1,joy:{x:0,y:0,r:1},zones:[]};
