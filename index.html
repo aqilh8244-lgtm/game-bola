@@ -45,10 +45,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #nb{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}#nb:active{background:#fff5}#fsH{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass,#1c120c) 62%,transparent);display:grid;place-items:center}#fsH:active,#fsM:active{background:#fff5}#fsM{position:absolute;left:calc(16px + var(--sl));bottom:calc(36px + var(--sb));height:44px;padding:0 16px 0 12px;border-radius:22px;background:#1c120cb8;border:1.5px solid #fff7;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}.padu.tap span{display:none}.padu.tap{padding-right:7px;pointer-events:auto;cursor:pointer;outline:1.5px dashed #ffd35c99;outline-offset:-1.5px}
 #pz{position:absolute;right:calc(16px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}
 #pz::before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px}#pz:active{background:#fff5}
-#pop{position:absolute;top:61%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;-webkit-text-stroke:5px #1c120c;paint-order:stroke fill}
+#pop{position:absolute;opacity:0;top:61%;left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;-webkit-text-stroke:5px #1c120c;paint-order:stroke fill}
 #pop div{font-size:21px;line-height:1}#pop span{font-size:25px;line-height:1.05;color:var(--sun)}
 #pop.go{animation:pop 1.15s both}@keyframes pop{0%{opacity:0;scale:1.5}14%{opacity:1;scale:1}80%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -18px}}
-#big{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(54px,14vmin,110px);color:#fff;-webkit-text-stroke:10px var(--red);paint-order:stroke fill;text-align:center;line-height:.95}
+#big{position:absolute;opacity:0;inset:0;display:grid;place-items:center;font-size:clamp(54px,14vmin,110px);color:#fff;-webkit-text-stroke:10px var(--red);paint-order:stroke fill;text-align:center;line-height:.95}
 #big.go{animation:big 1.5s both}@keyframes big{0%{opacity:0;scale:2.4;rotate:-9deg}16%{opacity:1;scale:1;rotate:-4deg}78%{opacity:1;scale:1.05;rotate:-4deg}100%{opacity:0;scale:1.2;rotate:-4deg}}
 #tag{position:absolute;left:0;top:0;font-size:13px;text-shadow:0 0 3px #000,0 1px 2px #000;will-change:transform;text-align:center;white-space:nowrap}
 #tag::after{content:"";display:block;margin:1px auto 0;width:0;border:6px solid transparent;border-top:8px solid #ffe14a;border-bottom:0}
@@ -138,14 +138,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #net{position:absolute;z-index:9;left:50%;bottom:calc(12px + var(--sb));transform:translateX(-50%);padding:7px 14px;border-radius:16px;background:#1c120ce6;font-weight:700;font-size:13px;pointer-events:none;white-space:nowrap}.code{font-size:44px;letter-spacing:.12em;color:var(--sun);line-height:1.2}.lk{width:100%;font:500 14px Rubik,sans-serif;padding:9px;border-radius:10px;border:0;user-select:text;-webkit-user-select:text;color:#1c120c;background:#fff6e2}
 .desk #pad{display:none}.desk .pnl,.desk .ttl,.desk .box,.desk #fsM,.desk .top,.desk #pz,.desk #fsH,.desk #nb,.desk #pop{zoom:var(--z)}.desk #keys{zoom:var(--zk)}.desk #tag{font-size:calc(13px*var(--z))}.desk #hud{cursor:crosshair}
 #keys{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;font-size:11.5px;padding:6px 12px;border-radius:14px;background:#1c120cb3}#keys b{padding:2px 6px;border-radius:5px;background:#fff6e2;color:#1c120c;font-size:11px}#keys span{margin:0 11px 0 5px}#keys span:last-child{margin-right:0}
-#rep{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}.rep #rep{opacity:1;visibility:visible}.rep #hud,.rep #pad{opacity:0;pointer-events:none}
+#rep{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}.rep #rep{opacity:1;visibility:visible}.rep #hud,.rep #pad>*:not(#joy){opacity:0!important;pointer-events:none}.rep #act *{pointer-events:none!important}.rep #joy{opacity:.35!important}
 #rep i{position:absolute;left:0;right:0;height:9%;background:#120a07}#rep i:first-child{top:0;transform:translateY(-100%)}#rep i:nth-child(2){bottom:0;transform:translateY(100%)}.rep #rep i{transform:none;transition:transform .3s}
 #rep span{position:absolute;left:calc(18px + var(--sl));top:calc(9% + 12px);font-size:calc(24px*var(--z,1));color:#fff;-webkit-text-stroke:5px #e2382c;paint-order:stroke fill;animation:rp 1.1s infinite}@keyframes rp{50%{opacity:.35}}
-#rep b{position:absolute;left:calc(18px + var(--sl));bottom:calc(9% + 10px);font-weight:400;font-size:calc(30px*var(--z,1));color:var(--sun);-webkit-text-stroke:5px #1c120c;paint-order:stroke fill}#rep em{position:absolute;right:calc(18px + var(--sr));bottom:0;height:9%;display:flex;align-items:center;font-style:normal;font-weight:500;font-size:12px;color:#fffc}#rep em::after{content:"Ketik untuk langkau"}.desk #rep em::after{content:"Klik atau Space untuk langkau"}
+#rep b{position:absolute;left:calc(18px + var(--sl));top:calc(9% + 12px + 28px*var(--z,1));font-weight:400;font-size:calc(30px*var(--z,1));color:var(--sun);-webkit-text-stroke:5px #1c120c;paint-order:stroke fill}#rep em{position:absolute;right:calc(18px + var(--sr));bottom:0;height:9%;display:flex;align-items:center;font-style:normal;font-weight:500;font-size:12px;color:#fffc}#rep em::after{content:"Ketik untuk langkau"}.desk #rep em::after{content:"Klik atau Space untuk langkau"}
 </style>
 <div id="menu" class="scr">
  <svg class="wave" viewBox="0 0 1600 200" preserveAspectRatio="none"><path fill="#fff" opacity=".13" d="M0 120C200 40 260 40 400 100S640 190 800 120 1060 40 1200 100 1440 190 1600 120V200H0z"/><path fill="none" stroke="#fff" stroke-width="2" opacity=".5" d="M0 100C200 180 260 160 400 90S640 30 800 100 1060 160 1200 90 1440 30 1600 100"/></svg>
- <h1 class="ttl h">Bola<em>Petang</em></h1><div style="position:absolute;left:calc(20px + var(--sl));bottom:calc(12px + var(--sb));font-weight:700;font-size:13px;text-shadow:0 1px 3px #000">Versi 6.4</div><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button>
+ <h1 class="ttl h">Bola<em>Petang</em></h1><div style="position:absolute;left:calc(20px + var(--sl));bottom:calc(12px + var(--sb));font-weight:700;font-size:13px;text-shadow:0 1px 3px #000">Versi 6.5</div><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button>
  <div class="pnl">
   <div class="row" data-o="mode"><span>Mod</span><button>◀</button><div class="v h"></div><button>▶</button></div>
   <div class="row" data-o="me"><span>Pasukan</span><button>◀</button><div class="v h"></div><button>▶</button></div>
@@ -3491,8 +3491,10 @@ function defend(p,dt,d,gx,k){const o=B.own,O=role[p.t],opp=P.filter(q=>q.t!=p.t&
  if(o.kp){const tm=P.filter(q=>q.t==p.t&&!q.kp),i=tm.indexOf(p);return mark(p,opp.slice().sort((a,b)=>a.z-b.z)[tm.slice().sort((a,b)=>a.z-b.z).indexOf(p)]||opp[i],d)}
  const ox=-gx-o.x,oz=-o.z,og=hypot(ox,oz)||1,lost=O.on&&O.on!==p&&(o.x-O.on.x)*-d>.9&&dist(o,O.on)<5;
  if(O.on===p||lost&&og<15){ // jockey: stay goal-side, close down under control, tackle when the ball strays from his feet
-  const e=dist(p,B),hold=lost?clamp(og*.3,1.6,3.5):e>4?1.1:mine?1.5:1.05;goTo(p,inX(o.x+o.vx*.3+ox/og*hold,.5),inZ(o.z+o.vz*.3+oz/og*hold,.5),e>2.6||(p.x-o.x)*-d<0,.12);
-  if(p.th<=0&&e<2.2){p.th=lv.think*(.8+rnd()*.5);const loose=dist(o,B),want=(mine?.3:.32+.17*k)*(loose>.72?1.5:.75)*(o.sk?.5:1)*(og<8?1.3:1);if(e<1.3&&rnd()<want)poke(p);else if(e>1.2&&loose>.85&&rnd()<want*.35)slide(p,B.x-p.x,B.z-p.z)}return}
+  const e=dist(p,B),base=lost?clamp(og*.3,1.6,3.5):e>4?1.1:mine?1.5:1.05;
+  // patience: he holds off at first, then steps in on the ball if the dribbler dawdles
+  if(p.on!==o){p.on=o;p.near=0}p.near=e<2.8&&!lost?(p.near||0)+dt*(o.sp<2?1.6:.6):0;const go=clamp((p.near-(mine?1.1:[1.5,.9,.55][k]))/.5,0,1),tx=lerp(o.x+o.vx*.3+ox/og*base,B.x+o.vx*.1,go),tz=lerp(o.z+o.vz*.3+oz/og*base,B.z+o.vz*.1,go);goTo(p,inX(tx,.5),inZ(tz,.5),e>2.6||(p.x-o.x)*-d<0,.12);
+  if(p.th<=0&&e<2.2){p.th=lv.think*(.8+rnd()*.5);const loose=dist(o,B),want=(mine?.3:.32+.17*k)*(loose>.72?1.5:.75)*(o.sk?.5:1)*(og<8?1.3:1)*(1+go*1.2);if(e<1.3&&rnd()<want)poke(p);else if(e>1.2&&loose>.85&&rnd()<want*.35)slide(p,B.x-p.x,B.z-p.z)}return}
  const man=manFor(p,o);man?mark(p,man,d):cover(p,d)}
 function carry(p,dt,d,gx,k){if(p.act||p.sk)return;const opp=P.filter(q=>q.t!=p.t),out=opp.filter(q=>!q.kp&&can(q)),[f,fd]=near(p,out),dg=hypot(gx-p.x,p.z);
  if(p.th<=0&&dist(p,B)<1.25){p.th=lv.think*(.7+rnd()*.6);
@@ -3721,7 +3723,7 @@ const special=f=>f=='up'?shoot(ctl,.45,aimZ(),'chip'):f=='down'?shoot(ctl,.45,ai
 const incoming=()=>!B.own&&(recv===ctl||role[me].on===ctl&&role[me].meet&&role[1-me].meet&&role[me].meet.t<role[1-me].meet.t+.1&&role[me].meet.t<1.2);
 /* stick pushed: the pass follows it. Stick free: the best team-mate, still on the ground. Swipe for a lob, a bend or a heel */
 function userPass(p,hold=0,k=0){const pw=clamp((hold-.2)/.45,0,1),[x,z]=aimV();return k&&bestPass(p,x,z,0,0,k)||(hypot(x,z)>.25?aimPass(p,x,z,pw):bestPass(p,0,0,2))}
-function act(k,dn){if(rep)return;if(guest){netAct(k,dn);return}if(mode!='play'||ph!='play'&&k!='run')return;if(k=='run'){inp.run=dn;return}const mine=B.own===ctl&&!ctl.kp;
+function act(k,dn){if(k=='run'&&!dn)inp.run=0;if(rep){if(k=='run')inp.run=dn;return}if(guest){netAct(k,dn);return}if(mode!='play'||ph!='play'&&k!='run')return;if(k=='run'){inp.run=dn;return}const mine=B.own===ctl&&!ctl.kp;
  if(k=='finesse'||k=='chip'||k=='heel'){if(dn&&mine)shoot(ctl,.45,aimZ(),k);return}if(k=='lob'){if(dn&&mine)pass(ctl,userPass(ctl,0,'up'));return}
  if(k=='shoot'){if(dn){fin=0;if(mine)charge=0;else if(incoming())buf={k,t:1.3};else if(B.own&&B.own.t!==me&&!B.own.kp&&dist(ctl,B)<1.75)poke(ctl);else byMouse()&&hypot(inp.x,inp.z)<.2?slide(ctl,aimP.x-ctl.x,aimP.z-ctl.z):slide(ctl,inp.x,inp.z)}else release();return}
  if(k=='pass'){if(dn){pf=0;if(mine)passT=0;else if(incoming())buf={k,t:.9};else if(B.own&&B.own.t===me&&B.own.kp){const o=userPass(B.own);if(o)pass(B.own,o)}else if(!(B.own&&B.own.t===me)){const l=P.filter(q=>q.t===me&&!q.kp&&q!==ctl);ctl=near(B,l)[0];swT=1.2;sfx.touch()}}else if(passT>=0){const k=pf,h=passT;passT=-1;pf=0;if(mine){charge=-1;pass(ctl,userPass(ctl,h,k))}}return}
@@ -4013,9 +4015,10 @@ function repCam(dt){const r=rep,g=r.g,a=clamp((r.t-r.shot)/max(.2,r.goal-r.shot)
  else if(r.cam==1){x=min(lerp(B.x*g,L-3,.25)-1.2,L-5.5)*g;y=1.75;z=min(max(r.sz,B.z)+7,W+2.6);lx=B.x+g*1.2;ly=max(1,B.y*.8);lz=B.z;f=36}
  else{const dx=g*L-r.sx,dz=-r.sz,m=hypot(dx,dz)||1,q=lerp(4.6,3.2,a);x=r.sx-dx/m*q-dz/m*1.3;y=2;z=r.sz-dz/m*q+dx/m*1.3;lx=lerp(B.x,g*L,.35);ly=max(.9,B.y);lz=lerp(B.z,0,.2);f=38}
  z=clamp(z,-W+.5,W+3);x=clamp(x,-L+.8,L-.8);const q=r.cx?min(1,dt*5):1;if(!r.cx){r.cx=1;_rc.set(x,y,z);_rl.set(lx,ly,lz)}else{_rc.lerp(_v.set(x,y,z),q);_rl.lerp(_v.set(lx,ly,lz),min(1,dt*9))}
- cam.position.copy(_rc);cam.lookAt(_rl);const F=f-a*5;if(abs(cam.fov-F)>.05){cam.fov=F;cam.updateProjectionMatrix()}}
+ cam.position.copy(_rc);cam.lookAt(_rl);for(const p of P)if(!p.out)p.m.g.visible=hypot(p.x-_rc.x,p.z-_rc.z)>2.3; // nobody stands in front of the lens
+const F=f-a*5;if(abs(cam.fov-F)>.05){cam.fov=F;cam.updateProjectionMatrix()}}
 const repSkip=()=>{if(!rep||rep.real<.4)return;if(guest){netSend({k:'skip'});return}repEnd(1)};
-addEventListener('pointerdown',e=>{if(rep&&mode=='play'&&$('#dlg').hidden){e.stopPropagation();repSkip()}},true);
+addEventListener('pointerdown',e=>{if(rep&&mode=='play'&&$('#dlg').hidden&&!(e.target.closest&&e.target.closest('#joy'))){e.stopPropagation();repSkip()}},true);
 addEventListener('keydown',e=>{if(rep&&mode=='play'&&/^(Space|Enter|Escape)$/.test(e.code)){e.stopPropagation();e.preventDefault();repSkip()}},true);
 
 /* ===== 10-screens.js ===== */
