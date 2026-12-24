@@ -225,7 +225,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <h1 class="ttl"><img alt="Bola Petang"></h1>
  <div class="modes" role="radiogroup" aria-label="Mod"></div>
  <div class="opts"><p>Versi
-16.1</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
+16.2</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
 main</button><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbf3e2" stroke-width="2.4"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button></div>
  <div class="bar">
   <div class="row" data-o="me"><span>Pasukan</span><button><svg viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg></button><div class="v"></div><button><svg viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg></button></div>
@@ -3197,7 +3197,7 @@ const KG={close:'biasa',shot:'biasa',power:'kuat',finesse:'lengkung',chip:'cungk
 /* aim: how far (radians) a team-mate or the goal may lie from the stick and still draw the ball; past that it goes where the stick points, wall or no wall */
 const KUTIP={jarak:3.8,capai:1.12}; // how far a loose ball draws him, and how far his boot reaches for it when nobody contests it
 const KIPER={sabar:7,depan:6,sisi:5.2,dekat:20,jauh:28,lari:5.5}; // your keeper: seconds before he decides alone, metres he may leave his line and go across, a kick held short and long
-const HAD={pas:.7};
+const HAD={pas:.87,depan:1.3};
 /* playing off the boards: how near they must be, how squarely the stick must point at them, pace out to the wall, extra pace off it */
 const DIN={dekat:4.4,hala:.5,keluar:13.5,balik:1.6};
 /* striking a ball in the air: seconds either side of the sweet spot that count as perfect, by level */
@@ -3841,7 +3841,8 @@ function margin(x0,z0,x1,z1,D,v,lob,T,opp,hx=0,hz=0,late=0){let m=1.5;for(const 
 function manPass(p,ax,az,only,had=9){const x0=B.x,z0=B.z,a0=atan2(ax,az),opp=P.filter(f=>f.t!=p.t&&!f.out);let q=only;
  if(!q){let bs=9;for(const f of P)if(f.t==p.t&&f!==p&&!f.out&&f.fall<=.3){const x=f.x+f.vx*.25-p.x,z=f.z+f.vz*.25-p.z,D=hypot(x,z),s=abs(wrap(atan2(x,z)-a0))+(f.kp?.75:0)+max(0,D-16)*.03;if(abs(wrap(atan2(x,z)-a0))>had)continue;if(s<bs){bs=s;q=f}}}
  if(!q)return null;let best=null;const[f,e]=near(q,opp),ux=f&&e<3?(q.x-f.x)/(e||1):0,uz=f&&e<3?(q.z-f.z)/(e||1):0;
- for(const k of[0,.35,.7,1])for(const s of[0,1.1]){if(s&&!(e<3))continue;let T=.6,x=q.x,z=q.z,D=1,v=7;for(let i=0;i<3;i++){x=inX(q.x+q.vx*T*k+ux*s,.8);z=inZ(q.z+q.vz*T*k+uz*s,.8);D=hypot(x-x0,z-z0)||1;v=clamp(passV(D,0)+(e<3?1.2:.3),6,12.4);T=rollT(v,D)}
+ // your own passes go to his feet: never more than a stride in front of a man on the run, and he comes to meet it. The computer's still lead him more
+ const kaki=human(p.t);for(const k of kaki?[0,.3,.5]:[0,.35,.7,1])for(const s of kaki?[0,.3]:[0,1.1]){if(s&&!(e<3))continue;let T=.6,x=q.x,z=q.z,D=1,v=7;for(let i=0;i<3;i++){const m=hypot(q.vx,q.vz)*T*k,c=kaki&&m>HAD.depan?HAD.depan/m:1;x=inX(q.x+q.vx*T*k*c+ux*s,.8);z=inZ(q.z+q.vz*T*k*c+uz*s,.8);D=hypot(x-x0,z-z0)||1;v=clamp(passV(D,0)+(e<3?1.2:.3),6,12.4);T=rollT(v,D)}
   const g=margin(x0,z0,x,z,D,v,0,0,opp),late=max(0,hypot(x-q.x-q.vx*.2,z-q.z-q.vz*.2)-.7)/SPD-T,sc=clamp(g,-.8,.5)-max(0,late)*2-(k<.35&&q.sp>2?.15:0);if(!best||sc>best.sc)best={q,x,z,D,v,T,lob:0,g,sc,lead:0,hx:0,hz:0,man:1}}
  return best}
 /* the through ball: along the ground, straight where the stick points. A team-mate close to that line pulls it in by a few degrees at most */
@@ -5057,7 +5058,7 @@ const kiraMain=()=>{kira('main-'+['terus','kerjaya','latihan','lawan-kawan'][opt
 /* ===== 11-versi.js ===== */
 /* ---------- always the newest version ----------
    Phones keep an old copy of the page. While the menu is up the game asks the site for its version number; if that is newer, it opens the page again under a new address, which no old copy can answer. Never during a match, never twice for the same version */
-const VER='16.1';
+const VER='16.2';
 async function semakVersi(){if(!/github\.io$/.test(location.hostname)&&!LOCAL||mode!='menu'||net||!$('#dlg').hidden)return;try{const r=await fetch('versi.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d+(\.\d+)+$/.test(v)||v===VER||QS.get('v')===v)return;const n=q=>q.split('.').reduce((a,b)=>a*1000+ +b,0);if(n(v)<=n(VER)||mode!='menu'||net||!$('#dlg').hidden)return;const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u)}catch(e){}}
 semakVersi();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semakVersi()});
 
