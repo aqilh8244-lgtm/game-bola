@@ -225,7 +225,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <h1 class="ttl"><img alt="Bola Petang"></h1>
  <div class="modes" role="radiogroup" aria-label="Mod"></div>
  <div class="opts"><p>Versi
-16.0</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
+16.1</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
 main</button><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbf3e2" stroke-width="2.4"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button></div>
  <div class="bar">
   <div class="row" data-o="me"><span>Pasukan</span><button><svg viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg></button><div class="v"></div><button><svg viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg></button></div>
@@ -4100,7 +4100,8 @@ function trick(p,mx,mz,run,want,sd){if(p.c.nosk){if(isUser(p)&&!(p.nag>time)){p.
  const side=f?sign((f.x-p.x)*uz-(f.z-p.z)*ux)||1:rnd()<.5?1:-1;{const c=cos(p.f),s=sin(p.f),x=(B.x-p.x)/1.1,z=(B.z-p.z)/1.1;p.sk={k,t:0,d:SKD[k],ux,uz,f,side:sd||side,done:0,sp:max(p.sp,2.4),f0:p.f,b0:[x*c-z*s,x*s+z*c],tp:0,rep:1,pf:0};p.sn=(p.sn||0)+1}p.skc=SKD[k]+.45;p.did={k,t:time};sfx.trick();return true}
 function bite(p,k,r){let n=0;for(const q of foes(p))if(!q.kp&&can(q)&&dist(p,q)<r&&rnd()<(human(p.t)?.8-.12*lv.k+(p.sk.good||0)*.16+(p.sk.pf?.12:0):.4+.1*lv.k)+.14*p.S[2]+(has(p,'getah')?.18:0)-.05*q.S[4]-(has(q,'kunci')?.32:0)){if(rnd()>(p.sk.rep||1))continue;q.stun=.66;const s=p.sk,K=SK[k],w=K&&K.bite?K.bite[2]*s.side:0;q.fool=w||(rnd()<.5?1:-1);q.fx=(K?w?cos(s.f0)*w:sin(s.f0)*.5:-s.ux)*2.5;q.fz=(K?w?-sin(s.f0)*w:cos(s.f0)*.5:-s.uz)*2.5;q.act=null;n++;if(K&&K.ank&&dist(p,q)<2&&rnd()<K.ank*(s.pf?1.7:1)){dropped(q,q.fx*.6,q.fz*.6);if(human(p.t))say('LUTUT GOYANG!','',p.t)}}if(n)stat.tr[p.t]++;if(n&&isUser(p)){slow=max(slow,.2);p.boost=.8;p.won=time+1}score1(p,p.sk,n)}
 /* beaten by one of the two that the whole street shouts for: he is rooted to the spot, and the dribbler goes round him, not through him */
-function tertipu(p,f,s){f.nk=s+.25;f.stun=s;f.fool=p.sk?p.sk.side:1;f.fx=f.fz=0;f.act=null;f.poke=0;p.safe=max(p.safe||0,1.1);p.lepas={f,t:time+s};if(human(p.t)){sfx.cheer(.5);if(isUser(p))slow=max(slow,.3);p.won=time+1}}
+function tertipu(p,f,s){if(human(f.t))s*=.5; // your own man is only caught out for a moment
+ f.nk=s+.25;f.stun=s;f.fool=p.sk?p.sk.side:1;f.fx=f.fz=0;f.act=null;f.poke=0;p.safe=max(p.safe||0,1.1);p.lepas={f,t:time+s};if(human(p.t)){sfx.cheer(.5);if(isUser(p))slow=max(slow,.3);p.won=time+1}}
 function doSkill(p,dt){const S=p.sk;if(SK[S.k])return runSkill(p,dt);S.t+=dt;const u=S.t/S.d,own=B.own===p;
  if(S.k=='belut'&&!S.done&&u>.3){S.done=1;if(own){p.tf=S.side>0?0:1;p.tt=.17;B.vx=S.ux*5.6;B.vz=S.uz*5.6;B.drag=1.6;p.tch=.36;sfx.touch()}bite(p,S.k,2.7)}
  if(S.k=='gasing'){p.f+=PI*2/S.d*dt*S.side;if(own){const a=p.f;const tx=p.x+sin(a)*.5,tz=p.z+cos(a)*.5,q=min(1,dt*14);B.vx+=((tx-B.x)*9+p.vx-B.vx)*q;B.vz+=((tz-B.z)*9+p.vz-B.vz)*q}if(!S.done&&u>.35){S.done=1;bite(p,S.k,2.3)}}
@@ -4259,7 +4260,7 @@ function keeper(p,dt){const d=dirOf(p.t),gx=-d*L,own=B.own;p.run=0;if(p.dive>0)r
 
 /* ---------- one step of the match ---------- */
 /* your keeper has it: the controls go to him. When it has gone they go back to a man on the court */
-function ikutKiper(){const o=B.own,c=ctl;if(o&&o.kp&&o.t===me){if(c!==o&&!o.thr&&!o.act){ctl=o;o.kpT=time;swT=.6}}else if(c.kp&&!c.act&&!c.thr){const l=P.filter(q=>q.t===me&&!q.kp&&!q.out),r1=recv&&recv.t===me&&!recv.kp?recv:near(B,l)[0];if(r1){ctl=r1;swT=.6}}}
+function ikutKiper(){const o=B.own,c=ctl;if(o&&o.kp&&o.t===me){if(c!==o&&!o.thr&&!o.act){ctl=o;o.kpT=o.kp0=time;swT=.6}}else if(c.kp&&!c.act&&!c.thr){const l=P.filter(q=>q.t===me&&!q.kp&&!q.out),r1=recv&&recv.t===me&&!recv.kp?recv:near(B,l)[0];if(r1){ctl=r1;swT=.6}}}
 function userStep(dt){if(!train)ikutKiper();comboStep(dt);if(chainT>0){chainT-=dt;if(chainT<=0)chain=0}if(buf&&(buf.t-=dt)<=0)buf=null;if(buf&&buf.k=='shoot')airShot(ctl);aksiTick(dt);
   // your man goes for the ball by himself when he is close enough to reach it; TACKLE still works for a slide or an earlier try
   autoT-=dt;{const c=ctl,w=B.own;if(w&&w.t!==me&&!w.kp&&can(c)&&!c.act&&dist(c,B)<AUTO.reach&&B.y<.8){nearT+=dt;if(nearT>AUTO.react&&autoT<=0&&w.safe<=0&&!(c.poke>0)){poke(c,1);autoT=AUTO.again}}else nearT=0;if(prs&&w&&w.t!==me&&autoT<=0&&dist(c,w)<1.9&&w.safe<=0&&nick(c))autoT=.62}
@@ -4273,10 +4274,10 @@ function kutip(p,m){if(B.own||B.shot>0||p.act||!can(p)||recv&&recv!==p&&recv.t==
  for(const f of foes(p))if(!f.kp&&can(f)&&hypot(f.x+f.vx*.2-q.x,f.z+f.vz*.2-q.z)/SPD<q.t+.12)return null;
  if(m>.6&&d>1.8&&(inp.x*(B.x-p.x)+inp.z*(B.z-p.z))/(m*d)<-.6)return null;return q}
 /* your own keeper with the ball in his hands: the stick walks him about his area and points at the man he will give it to. Left alone for a while he deals with it himself */
-function kiperSaya(p){const d=dirOf(p.t),gx=-d*L,m=hypot(inp.x,inp.z);p.mx=p.mz=0;p.run=0;if(p.thr||p.act||p.rise>0||p.dive>0||B.own!==p)return;if(m>.14)p.kpT=max(p.kpT,time-KIPER.sabar+2.5);
+function kiperSaya(p){const d=dirOf(p.t),gx=-d*L,m=hypot(inp.x,inp.z);p.mx=p.mz=0;p.run=0;if(p.thr||p.act||p.rise>0||p.dive>0||B.own!==p)return;if(m>.14&&time-p.kp0<KIPER.sabar+3)p.kpT=max(p.kpT,time-KIPER.sabar+2.5);
  if(time-p.kpT>KIPER.sabar){B.hold=min(B.hold,-KTHROW.wait-1);keeper(p,1/60);return}
  if(m<.14)return;if(inp.x*d>-.45*m){p.arah=atan2(inp.x,inp.z);p.arahT=time}let x=inp.x*.7,z=inp.z*.7;const a=(p.x-gx)*d;if(a>KIPER.depan&&x*d>0||a<.7&&x*d<0)x=0;if(abs(p.z)>KIPER.sisi&&z*p.z>0)z=0;p.mx=x;p.mz=z}
-function userMove(p){if(p.kp)return kiperSaya(p);if(udara&&udara.p===p){const d=dirOf(p.t),t=max(0,udara.t1-time);goTo(p,B.x+B.vx*t-d*.36,B.z+B.vz*t,1,.12);p.run=0;return}if(hunt(p))return;const m=hypot(inp.x,inp.z),kt=p.ikut?null:kutip(p,m);if(kt){runTo(p,kt);if(dist(p,B)>1)p.run=1;p.idl=0;return}const mt=!B.own&&(recv===p||role[p.t].on===p&&(lastTeam==p.t||looseT>.7||dist(p,B)<2.4))?meet(p):null;
+function userMove(p){if(p.kp)return kiperSaya(p);if(udara&&udara.p===p){const d=dirOf(p.t),t=max(0,udara.t1-time);goTo(p,B.x+B.vx*t-d*.36,B.z+B.vz*t,1,.12);p.run=0;return}if(hunt(p))return;const m=hypot(inp.x,inp.z),kt=p.ikut?null:kutip(p,m);if(kt){runTo(p,kt);if(dist(p,B)>1)p.run=1;p.idl=0;return}const mt=!B.own&&(recv===p||role[p.t].on===p&&(m<.14||lastTeam==p.t||looseT>.7||dist(p,B)<2.4))?meet(p):null;
   // he set off after a ball played into space: carries on by himself until the stick asks for something else
   if(p.ikut){const i=p.ikut;if(B.own||time>i.t||m>.3&&hypot(inp.x-i.x,inp.z-i.z)>.55)p.ikut=null;else{const q=meet(p);runTo(p,q);p.run=dist(p,q)>1.2?1:0;p.idl=0;return}}
   if(m>.14){p.mx=inp.x;p.mz=inp.z;p.run=inp.run;
@@ -4288,7 +4289,7 @@ function userMove(p){if(p.kp)return kiperSaya(p);if(udara&&udara.p===p){const d=
   if(m>.14||!B.own||B.own.t==p.t)p.idl=0}
 /* bodies: nobody runs through anybody. Shoulders meet softly, the pace towards the other man is lost, and the heavier one gives less ground */
 function keliling(p,f,dt){if(time>p.lepas.t){p.lepas=null;return}const x=p.x-f.x,z=p.z-f.z,d=hypot(x,z);if(d>.95)return;const v=p.sp||1,ux=p.vx/v,uz=p.vz/v,s=sign(x*uz-z*ux)||1,k=(.95-d)*min(1,dt*13);p.x+=uz*s*k;p.z-=ux*s*k}
-function badan(dt){for(let n=0;n<2;n++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(a.out||b.out)continue;if(a.lepas&&a.lepas.f===b)keliling(a,b,dt);else if(b.lepas&&b.lepas.f===a)keliling(b,a,dt);if(a.nk>0||b.nk>0||a.fall>0||b.fall>0||a.slide>0||b.slide>0)continue;let dx=b.x-a.x,dz=b.z-a.z,d=hypot(dx,dz);if(d>.82)continue;if(d<.001){dx=.01;dz=.01;d=.014}const duel=a.t!=b.t&&(a.poke>0||b.poke>0||B.own===a||B.own===b),r=duel?.68:.8,c=duel?.56:.62;if(d>=r)continue;
+function badan(dt){for(let n=0;n<2;n++)for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j];if(a.out||b.out)continue;if(a.lepas&&a.lepas.f===b)keliling(a,b,dt);else if(b.lepas&&b.lepas.f===a)keliling(b,a,dt);if(a.nk>0||b.nk>0||a.fall>0||b.fall>0||a.slide>.2||b.slide>.2)continue;let dx=b.x-a.x,dz=b.z-a.z,d=hypot(dx,dz);if(d>.82)continue;if(d<.001){dx=.01;dz=.01;d=.014}const duel=a.t!=b.t&&(a.poke>0||b.poke>0||B.own===a||B.own===b),r=duel?.68:.8,c=duel?.56:.62;if(d>=r)continue;
   const ma=(a.kp?2.2:1+.28*a.A[1])*(B.own===a?1.15:1),mb=(b.kp?2.2:1+.28*b.A[1])*(B.own===b?1.15:1),wa=mb/(ma+mb),wb=1-wa,nx=dx/d,nz=dz/d,k=d<c?(c-d)+(r-c)*min(1,dt*9):(r-d)*min(1,dt*9);a.x-=nx*k*wa;a.z-=nz*k*wa;b.x+=nx*k*wb;b.z+=nz*k*wb;
   if(n)continue;const v=(b.vx-a.vx)*nx+(b.vz-a.vz)*nz;if(v<0){const q=-v*min(1,(r-d)/(r-c)+.25);if(!a.act){a.vx-=nx*q*wa;a.vz-=nz*q*wa}if(!b.act){b.vx+=nx*q*wb;b.vz+=nz*q*wb}a.senggol=b.senggol=.18;a.sx=nx;a.sz=nz;b.sx=-nx;b.sz=-nz}}}
 function sim(dt){time+=dt;const all=()=>{for(const p of P)move(p,dt);stepBall(dt)};
@@ -4336,7 +4337,7 @@ const trail=new T3.Mesh(tg,new T3.MeshBasicMaterial({vertexColors:true,transpare
 const tr=[...Array(TN)].map(()=>({x:0,z:0,g:0}));let trC=new T3.Color();
 /* green arrow on the court beside the dribbler: the open way past his man */
 const way=(()=>{const g=new T3.BufferGeometry(),v=[];for(const o of[0,.75,1.5])v.push(-.6,0,1.5+o,0,0,2.15+o,0,0,1.75+o, .6,0,1.5+o,0,0,1.75+o,0,0,2.15+o);g.setAttribute('position',new T3.Float32BufferAttribute(v,3));const m=new T3.Mesh(g,new T3.MeshBasicMaterial({color:'#5dff8a',side:T3.DoubleSide,transparent:true,depthWrite:false,fog:false}));m.position.y=.03;m.renderOrder=3;m.visible=false;scene.add(m);return m})();
-function drawTrail(dt){const p=ctl;if(!p||!P.length)return;way.visible=mode=='play'&&!!hint2.on&&B.own===p;if(way.visible){way.position.x=p.x;way.position.z=p.z;way.rotation.y=atan2(hint2.x,hint2.z);way.material.opacity=.7+.3*sin(time*14);way.scale.setScalar(1.1+.1*sin(time*14))}
+function drawTrail(dt){const p=ctl;if(!p||!P.length)return;way.visible=false;if(way.visible){way.position.x=p.x;way.position.z=p.z;way.rotation.y=atan2(hint2.x,hint2.z);way.material.opacity=.7+.3*sin(time*14);way.scale.setScalar(1.1+.1*sin(time*14))}
  const hot=mode=='play'&&(p.sk||p.boost>0)&&p.did&&time-p.did.t<1.3?1:0;trC.set(p.sk&&p.sk.good>0||p.won>time?'#ffe14a':TEAMS[tms[p.t]].c);
  for(let i=TN-1;i>0;i--)Object.assign(tr[i],tr[i-1]);tr[0]={x:p.x,z:p.z,g:hot};if(hypot(tr[1].x-p.x,tr[1].z-p.z)>1.5)for(const q of tr)Object.assign(q,{x:p.x,z:p.z,g:0});
  let any=0;for(let i=0;i<TN;i++){const q=tr[i],f=q.g*(1-i/(TN-1))**1.2;any+=f;const n=tr[min(i+1,TN-1)],b=tr[max(i-1,0)],dx=b.x-n.x,dz=b.z-n.z,m=hypot(dx,dz)||1,w=.42*(1-i/TN*.7);tp.set([q.x-dz/m*w,.045,q.z+dx/m*w,q.x+dz/m*w,.045,q.z-dx/m*w],i*6);const c=[trC.r*f+f*.25,trC.g*f+f*.25,trC.b*f+f*.25];tc3.set([...c,...c],i*6)}
@@ -4453,7 +4454,7 @@ function sepakJauh(p,h){const[x,z]=aimV(),d=dirOf(p.t),m=hypot(x,z)>.25,a=m?clam
  // it comes down where the nearest of his men can get under it, never short of half way
  if(q){const qx=q.x+q.vx*.4,qz=q.z+q.vz*.4,e=hypot(tx-qx,tz-qz)||1,k=e>KIPER.lari?(e-KIPER.lari)/e:.3;tx=inX(tx+(qx-tx)*k,1.5);tz=inZ(tz+(qz-tz)*k,1.2);if(tx*d<-1.5)tx=-1.5*d}
  const D=hypot(tx-x0,tz-z0)||1;return{q,x:tx,z:tz,D,v:0,T,lob:1,g:0,lead:0,hx:0,hz:0,ruang:1,ax:tx-x0,az:tz-z0,pw:.6,a:atan2(tx-x0,tz-z0),tendang:1}}
-function aksiKiper(p,b,e,g){if(b=='R')return;const T=tekan[b];if(e=='d'){T.m='k';passT=0;pb=b;pf=0;p.kpT=time;return}if(e!='u'&&e!='x'||!T||T.m!='k')return;T.m='';passT=-1;pf=0;if(e=='x')return;const h=g.h||0;
+function aksiKiper(p,b,e,g){if(b=='R')return;const T=tekan[b];if(e=='d'){T.m='';if(time-p.kp0<.35)return;T.m='k';passT=0;pb=b;pf=0;p.kpT=time;return}if(e!='u'&&e!='x'||!T||T.m!='k')return;T.m='';passT=-1;pf=0;if(e=='x')return;const h=g.h||0;
  if(b=='P'){const o=lontar(p,h,g.k);if(o)pass(p,o)}else{const o=sepakJauh(p,h);if(startKick(p,'long',o.ax,o.az,()=>lepasBola(p,sepakJauh(p,h)))){p.arah=o.a;p.arahT=time;sfx.touch()}}}
 function aksi(b,e,g={}){
  if(b=='R'){if(e=='d')inp.run=1;else if(e!='s')inp.run=0}
@@ -4585,21 +4586,23 @@ function moveEnd(dt){const v=view,G2=ph=='goal'&&scorer,th=Math.tan(CAM.fov*PI/3
  cam.position.set(px,py,pz);cam.lookAt(px+cos(th2)*20,py-sin(th2)*20,pz)}
 
 /* while SHOOT is held dots show the very path the ball will take, moved along the goal by the left stick. In training PASS shows its path too, wall and all */
-const mkTitik=(col,size,op)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(new Float32Array(40*3),3));const m=new T3.Points(g,new T3.PointsMaterial({map:soft,color:col,size,opacity:op,transparent:true,depthTest:false,depthWrite:false,fog:false}));m.frustumCulled=false;m.visible=false;m.renderOrder=4;scene.add(m);return m},titik=mkTitik('#fff3c4',1.7,1);
-/* faint guides while the ball is at his feet: THROUGH shows where the ball will run to and who it is for, PASS only its first few metres. They firm up while the button is held */
-const PANDU={T:mkTitik('#a9ecff',1.35,.5),P:mkTitik('#ffffff',1.35,.5)},tuju=new T3.Mesh(new T3.RingGeometry(.5,.62,32),new T3.MeshBasicMaterial({color:'#a9ecff',transparent:true,opacity:.35,depthWrite:false,depthTest:false,fog:false}));tuju.rotation.x=-PI/2;tuju.position.y=.05;tuju.renderOrder=3;tuju.visible=false;scene.add(tuju);
+/* the dots are tested against depth, so a player in front hides them; they count as a hand's breadth nearer than they are, so the court itself does not cut them in half */
+const dekatkan=m=>{m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvec4 qd=projectionMatrix*vec4(mvPosition.xy,mvPosition.z+.22,1.);gl_Position.z=qd.z/qd.w*gl_Position.w;')};return m};
+const mkTitik=(col,size,op)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.BufferAttribute(new Float32Array(40*3),3));const m=new T3.Points(g,dekatkan(new T3.PointsMaterial({map:soft,color:col,size,opacity:op,transparent:true,depthWrite:false,fog:false})));m.frustumCulled=false;m.visible=false;m.renderOrder=4;scene.add(m);return m},titik=mkTitik('#fff3c4',.92,1);
+/* small guides, only while the button is held: THROUGH shows where the ball will run to, PASS only its first few metres */
+const PANDU={T:mkTitik('#b8f0ff',.8,1),P:mkTitik('#ffffff',.8,1)},tuju=new T3.Mesh(new T3.RingGeometry(.24,.31,28),new T3.MeshBasicMaterial({color:'#a9ecff',transparent:true,opacity:.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,fog:false}));tuju.rotation.x=-PI/2;tuju.position.y=.05;tuju.renderOrder=3;tuju.visible=false;scene.add(tuju);
 const pandu={t:-9,T:null,P:null};
 /* the ground a pass covers: [x, z, height at u] points from the ball to where it ends */
 function laluan(o){const x0=B.x,z0=B.z;if(o.skr){const a=o.D,b=hypot(o.skr.tx-o.x,o.skr.tz-o.z),k=a/(a+b);return{D:a+b,f:u=>u<k?[lerp(x0,o.x,u/k),.14,lerp(z0,o.z,u/k)]:[lerp(o.x,o.skr.tx,(u-k)/(1-k)),.14,lerp(o.z,o.skr.tz,(u-k)/(1-k))]}}const h=o.lob?.5*G*o.T*o.T*.25:0;return{D:hypot(o.x-x0,o.z-z0),f:u=>[lerp(x0,o.x,u),.14+h*4*u*(1-u),lerp(z0,o.z,u)]}}
-function lukisPandu(p,own){const kp=kiperAda(),jln=!guest||B.own===p,on=(own||kp)&&jln&&charge<0&&!udara&&!(p.act)&&!(p.sk&&p.sk.k=='timang');if(!on){for(const k of['T','P'])PANDU[k].visible=false;tuju.visible=false;pandu.T=pandu.P=null;return}
- const pegang=passT>=0,h=pegang?passT:0;if(time-pandu.t>.09||time<pandu.t||pegang){pandu.t=time;
+function lukisPandu(p,own){const kp=kiperAda(),jln=!guest||B.own===p,on=(own||kp)&&jln&&passT>=0&&charge<0&&!udara&&!(p.act)&&!(p.sk&&p.sk.k=='timang');if(!on){for(const k of['T','P'])PANDU[k].visible=false;tuju.visible=false;pandu.T=pandu.P=null;return}
+ const pegang=1,h=passT;{
   const cari=b=>{const k=pegang&&pb==b||pegang&&b=='T'&&kp&&pb!='P'?pf:0,H=pegang&&(pb==b||kp&&b=='T'&&pb=='S')?h:0;return kp?b=='P'?lontar(p,H,k):sepakJauh(p,H):pilihPas(p,b,H,k)};
   for(const b of['T','P']){const o=pegang&&(kp&&b=='T'?pb=='P':pb!=b)?null:cari(b),w=pandu[b];if(!o){pandu[b]=null;continue}const L1=laluan(o),e=L1.f(1),q=o.q;
    // the far end glides to a new answer instead of jumping about, unless it is meant for somebody else now
    pandu[b]={o,q,D:L1.D,f:L1.f,ex:e[0],ez:e[2],sx:w&&w.q===q&&!o.skr?lerp(w.sx,e[0],.45):e[0],sz:w&&w.q===q&&!o.skr?lerp(w.sz,e[2],.45):e[2]}}}
- for(const b of['T','P']){const w=pandu[b],m=PANDU[b];m.visible=!!w;if(!w)continue;const L1=laluan(w.o),D=w.D,had=b=='P'&&!kp?min(D*.7,4.6):D,n=clamp(Math.round(had/.62),3,38),Q=m.geometry.attributes.position,s0=.75/D;
-  for(let i=0;i<n;i++){const u=min(1,s0+(had/D-s0)*(i/(n-1||1))),q=L1.f(u);Q.setXYZ(i,q[0]+(w.sx-w.ex)*u,q[1],q[2]+(w.sz-w.ez)*u)}Q.needsUpdate=true;m.geometry.setDrawRange(0,n);m.material.opacity=pegang?.85:kp?.62:b=='T'?.5:.55;m.material.color.set(w.o.g<-.12&&!w.o.skr&&!w.o.ruang?'#ffab8a':b=='T'?'#a9ecff':'#ffffff')} // warmer when somebody is likely to cut it out
- const w=pandu.T;tuju.visible=!!w;if(w){tuju.position.x=w.sx;tuju.position.z=w.sz;tuju.material.opacity=pegang?.8:.5}}
+ for(const b of['T','P']){const w=pandu[b],m=PANDU[b];m.visible=!!w;if(!w)continue;const L1=laluan(w.o),D=w.D,had=b=='P'&&!kp?min(D*.7,4.6):D,n=clamp(Math.round(had/.5),3,38),Q=m.geometry.attributes.position,s0=.75/D;
+  for(let i=0;i<n;i++){const u=min(1,s0+(had/D-s0)*(i/(n-1||1))),q=L1.f(u);Q.setXYZ(i,q[0]+(w.sx-w.ex)*u,q[1],q[2]+(w.sz-w.ez)*u)}Q.needsUpdate=true;m.geometry.setDrawRange(0,n);m.material.color.set(w.o.g<-.12&&!w.o.skr&&!w.o.ruang?'#ffe14a':b=='T'?'#b8f0ff':'#ffffff')} // yellow when somebody is likely to cut it out
+ const w=pandu.T;tuju.visible=!!w;if(w){tuju.position.x=w.sx;tuju.position.z=w.sz}}
 const cincin=new T3.Mesh(new T3.RingGeometry(.92,1,44),new T3.MeshBasicMaterial({color:'#ffc21a',transparent:true,opacity:.95,depthWrite:false,depthTest:false,fog:false}));cincin.visible=false;cincin.renderOrder=6;scene.add(cincin);
 function garisArah(){const p=ctl,play=mode=='play'&&!rep&&p&&ph=='play',own=play&&B.own===p&&!p.kp&&can(p),Q=titik.geometry.attributes.position;let f=null,red=0;
  if(own&&charge>=0||play&&udara){const U=udara,d=dirOf(p.t),sup=meter[p.t]>=1&&p.x*d>-3,[c,z,j]=U?[.5,bidik,U.k]:rancang(p,min(1,charge),guest?1:tekan.S?time-tekan.S.t:1,fin),k=sup?'power':jenis(p,c,j),t=U?max(0,U.t1-time):0,o=U?{x:B.x+B.vx*t,y:U.y||1,z:B.z+B.vz*t}:B,F=terbang(p,o,sudut(p,o,z),tinggi(k,c,sup),c,k,sup);red=c>.95&&!sup&&!U;f=u=>{const s=u*F.t;return[o.x+F.vx*s,max(.14,o.y+F.vy*s-.5*G*s*s),o.z+F.vz*s+.5*F.cr*s*s]}}
@@ -5054,7 +5057,7 @@ const kiraMain=()=>{kira('main-'+['terus','kerjaya','latihan','lawan-kawan'][opt
 /* ===== 11-versi.js ===== */
 /* ---------- always the newest version ----------
    Phones keep an old copy of the page. While the menu is up the game asks the site for its version number; if that is newer, it opens the page again under a new address, which no old copy can answer. Never during a match, never twice for the same version */
-const VER='16.0';
+const VER='16.1';
 async function semakVersi(){if(!/github\.io$/.test(location.hostname)&&!LOCAL||mode!='menu'||net||!$('#dlg').hidden)return;try{const r=await fetch('versi.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d+(\.\d+)+$/.test(v)||v===VER||QS.get('v')===v)return;const n=q=>q.split('.').reduce((a,b)=>a*1000+ +b,0);if(n(v)<=n(VER)||mode!='menu'||net||!$('#dlg').hidden)return;const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u)}catch(e){}}
 semakVersi();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semakVersi()});
 
