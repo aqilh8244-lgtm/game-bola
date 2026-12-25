@@ -45,7 +45,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .padu b::before{content:"";position:absolute;inset:0;background:linear-gradient(#ffc63d,#ff8a1f);transform:scaleX(var(--f,0));transform-origin:0 0}.padu b i{position:relative;font-style:normal}.padu b.on{color:#3a1500}
 .padu.full b{animation:pls .4s infinite alternate}@keyframes pls{to{box-shadow:0 0 9px #ff8a1f;filter:brightness(1.2)}}
 .padu span{margin-left:6px;color:#fff;text-shadow:0 1px 3px #000c;font-variant-numeric:tabular-nums}
-#nb{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}#nb:active{background:#fff5}#fsH{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass,#1c120c) 62%,transparent);display:grid;place-items:center}#fsH:active,#fsM:active{background:#fff5}.padu.tap span{display:none}.padu.tap{padding-right:7px;pointer-events:auto;cursor:pointer;outline:1.5px dashed #ffd35c99;outline-offset:-1.5px}
+#nb{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}#nb:active,#km:active{background:#fff5}#km{position:absolute;right:calc(124px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}#km[hidden]{display:none}#fsH[hidden]+#km{right:calc(70px + var(--sr))}#fsH{position:absolute;right:calc(70px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass,#1c120c) 62%,transparent);display:grid;place-items:center}#fsH:active,#fsM:active{background:#fff5}.padu.tap span{display:none}.padu.tap{padding-right:7px;pointer-events:auto;cursor:pointer;outline:1.5px dashed #ffd35c99;outline-offset:-1.5px}
 #pz{position:absolute;right:calc(16px + var(--sr));top:calc(8px + var(--st));width:44px;height:44px;pointer-events:auto;border-radius:50%;background:color-mix(in srgb,var(--glass) 62%,transparent);display:grid;place-items:center}
 #pz::before{content:"";width:12px;height:14px;border:solid #fff;border-width:0 4px}#pz:active{background:#fff5}
 #pop{position:absolute;opacity:0;top:calc(var(--sy) + 36px);left:calc(18px + var(--sl));transform-origin:0 0;text-align:left;white-space:nowrap;-webkit-text-stroke:5px #1c120c;paint-order:stroke fill}
@@ -60,11 +60,11 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #chg{position:absolute;left:0;top:0;width:52px;height:7px;border-radius:4px;background:#0c1219c0;overflow:hidden}
 #chg u{display:block;height:100%;width:100%;transform-origin:0 0;background:linear-gradient(90deg,#7ed957,#ffd23e 60%,#ff3d1f 92%)}
 </style>
-<div id="net" hidden></div><div id="rep"><i></i><i></i><span class="h">REPLAY</span><b class="h"></b><em></em></div>
+<div id="net" hidden></div><div id="kmT" hidden></div><div id="rep"><i></i><i></i><span class="h">REPLAY</span><b class="h"></b><em></em></div>
 <div id="hud" hidden>
  <div class="top"><div class="board"><div class="tc" id="sa"></div><div id="sc">0 - 0</div><div class="tc" id="sb"></div><div id="tm">2:30</div></div>
  <div class="padu" aria-label="Meter PADU"><b><i>P</i></b><b><i>A</i></b><b><i>D</i></b><b><i>U</i></b><span id="ptx">0</span></div></div>
- <button id="pz" aria-label="Rehat"></button><button id="fsH" aria-label="Skrin penuh"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="nb" aria-label="Bola baru" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3v4.500H15"/></svg></button>
+ <button id="pz" aria-label="Rehat"></button><button id="fsH" aria-label="Skrin penuh"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button><button id="km" aria-label="Tukar kamera" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3.500l1.500-2.500h8L17.500 8H21v11H3z"/><circle cx="12" cy="13" r="3.600"/></svg></button><button id="nb" aria-label="Bola baru" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400M19.500 3v4.500H15"/></svg></button>
  <div id="keys" hidden></div>
  <div id="tag"></div><div id="chg" hidden><u></u></div>
  <div id="cb" class="h"><b></b><span></span><u></u></div>
@@ -154,8 +154,9 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .st{display:grid;grid-template-columns:1fr auto 1fr;gap:2px 16px;font-size:18px;margin:4px auto;max-width:340px}.st b:nth-child(3n+1){text-align:right}.st b:nth-child(3n){text-align:left}
 .how{display:grid;grid-template-columns:auto 1fr;gap:calc(var(--sh,390px)*.013) 14px;text-align:left;font-size:clamp(14.5px,calc(var(--sh,390px)*.043),19px);line-height:1.12;margin:calc(var(--sh,390px)*.03) 4px}.how b{color:var(--sun)}
 #joy,#act{transition:opacity .18s}#joy.see,#act.see{opacity:.34}
+#net.tg{bottom:auto;top:34%;font-size:17px;padding:12px 20px}#kmT{position:absolute;z-index:9;right:calc(16px + var(--sr));top:calc(60px + var(--st));padding:7px 14px;border-radius:12px;background:#0c1219d9;font-weight:700;font-size:14px;pointer-events:none}#kmT[hidden]{display:none}
 #net{position:absolute;z-index:9;left:50%;bottom:calc(12px + var(--sb));transform:translateX(-50%);padding:7px 14px;border-radius:16px;background:#1c120ce6;font-weight:700;font-size:13px;pointer-events:none;white-space:nowrap}.code{font-size:44px;letter-spacing:.12em;color:var(--sun);line-height:1.2}.lk{width:100%;font:500 14px Rubik,sans-serif;padding:9px;border-radius:10px;border:0;user-select:text;-webkit-user-select:text;color:#1c120c;background:#fff6e2}
-.desk #pad{display:none}.desk .box,.desk .top,.desk #pz,.desk #fsH,.desk #nb,.desk #pop{zoom:var(--z)}.desk #keys{zoom:var(--zk)}.desk #tag{font-size:calc(13px*var(--z))}.desk #hud{cursor:crosshair}
+.desk #pad{display:none}.desk .box,.desk .top,.desk #pz,.desk #fsH,.desk #nb,.desk #km,.desk #pop{zoom:var(--z)}.desk #keys{zoom:var(--zk)}.desk #tag{font-size:calc(13px*var(--z))}.desk #hud{cursor:crosshair}
 #keys{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;align-items:center;white-space:nowrap;font-size:11.5px;padding:6px 12px;border-radius:14px;background:#1c120cb3}#keys b{padding:2px 6px;border-radius:5px;background:#fff6e2;color:#1c120c;font-size:11px}#keys span{margin:0 11px 0 5px}#keys span:last-child{margin-right:0}
 #rep{position:absolute;inset:0;pointer-events:none;opacity:0;visibility:hidden}.rep #rep{opacity:1;visibility:visible}.rep #hud,.rep #pad>*:not(#joy){opacity:0!important;pointer-events:none}.rep #act *{pointer-events:none!important}.rep #joy{opacity:.35!important}
 #rep i{position:absolute;left:0;right:0;height:9%;background:#120a07}#rep i:first-child{top:0;transform:translateY(-100%)}#rep i:nth-child(2){bottom:0;transform:translateY(100%)}.rep #rep i{transform:none;transition:transform .3s}
@@ -225,7 +226,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <h1 class="ttl"><img alt="Bola Petang"></h1>
  <div class="modes" role="radiogroup" aria-label="Mod"></div>
  <div class="opts"><p>Versi
-17.0</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
+17.1</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
 main</button><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbf3e2" stroke-width="2.4"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button></div>
  <div class="bar">
   <div class="row" data-o="me"><span>Pasukan</span><button><svg viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg></button><div class="v"></div><button><svg viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg></button></div>
@@ -3208,7 +3209,7 @@ let desk=matchMedia('(hover:hover) and (pointer:fine)').matches; // mouse and ke
 const L=20,W=12,GW=2.2,GH=2.75,R=.19,G=15,MATCH=150,N=4; // N = players a side: keeper, two forwards, one defender (i=3)
 let opt={mode:0,me:0,op:1,lv:0,gfx:0,snd:1,cup:0,seen:0,cam:0,fs:1,col:{}};
 /* seen from behind, up the screen is towards goal: turns a push on the screen into a direction on the court */
-const endOn=()=>opt.cam>=2,toW=(x,y)=>endOn()?[-y,x]:[x,y];
+const endOn=()=>opt.cam>=2,toW=(x,y)=>(me&&US[me]?US[me].ce:endOn())?[-y,x]:[x,y];
 try{Object.assign(opt,JSON.parse(localStorage.getItem('bolapetang')||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem('bolapetang',JSON.stringify(opt))}catch(e){}};
 
@@ -4712,7 +4713,7 @@ function loop(t){requestAnimationFrame(loop);const raw=(t-lt)/1000;
 /* draw every part of the court once while loading, so nothing has to be prepared in the middle of a match */
 function warm(){const r=ren.getPixelRatio();ren.setPixelRatio(.2);for(const p of P)p.m.g.visible=true;for(const o of[...halos,...nearM,...endM])o.visible=true;trail.visible=way.visible=ring.visible=aim.visible=true;for(const[x,y,z,a,b,c]of[[0,17,34,0,0,0],[15,2,8,0,1,-9],[-15,2,8,18,1,0],[12,2,-3,-18,2,0],[0,3,0,18,2,0]]){cam.position.set(x,y,z);cam.lookAt(a,b,c);lukis()}ren.setPixelRatio(r);endSeen=null}
 let mukaL='';
-function frame(dt){if(mukaL!=mode){mukaL=mode;mukaMain()}if(mode=='play'||mode=='pause')gamepad();isyaratTick();skillTick(dt);if(rep&&mode=='play'){rep.dt=dt;if(guest)guestTick(dt);if(duo&&net)hostTick(dt);const d=rep?repTick(dt):0;music();if(mode=='play')draw(rep?d||1e-5:1e-5)}else if(guest&&mode=='play'){guestTick(dt);if(!rep)repRecord(dt);music();draw(dt)}else if(mode=='menu'){music()}else if(mode!='pause'){const k=slow>0?.4:1;if(slow>0)slow-=dt;let s=dt*k;inSim=true;while(s>1e-5){const h=min(s,1/60);sim(h);s-=h}inSim=false;if(!isFinite(B.x+B.y+B.z+P.reduce((a,p)=>a+p.x+p.z+p.f,0))){for(const p of P)initAnim(p);kickoff(0)}if(mode=='play'&&!rep)repRecord(dt*k);if(duo&&net&&mode=='play')hostTick(dt);music();draw(dt*k)}else{music();draw(1e-5)}}
+function frame(dt){if(mukaL!=mode){mukaL=mode;mukaMain()}if(mode=='play'||mode=='pause')gamepad();isyaratTick();skillTick(dt);if(mode=='play'&&netTahan()){hostTick(dt);music();draw(1e-5);return}if(rep&&mode=='play'){rep.dt=dt;if(guest)guestTick(dt);if(duo&&net)hostTick(dt);const d=rep?repTick(dt):0;music();if(mode=='play')draw(rep?d||1e-5:1e-5)}else if(guest&&mode=='play'){guestTick(dt);if(!rep)repRecord(dt);music();draw(dt)}else if(mode=='menu'){music()}else if(mode!='pause'){const k=slow>0?.4:1;if(slow>0)slow-=dt;let s=dt*k;inSim=true;while(s>1e-5){const h=min(s,1/60);sim(h);s-=h}inSim=false;if(!isFinite(B.x+B.y+B.z+P.reduce((a,p)=>a+p.x+p.z+p.f,0))){for(const p of P)initAnim(p);kickoff(0)}if(mode=='play'&&!rep)repRecord(dt*k);if(duo&&net&&mode=='play')hostTick(dt);music();draw(dt*k)}else{music();draw(1e-5)}}
 
 /* ===== 09-controls.js ===== */
 let isyaratTick=()=>{},lepasSemua=()=>{};
@@ -4786,75 +4787,117 @@ setDesk(desk);
    The host's phone runs the match. The guest sends stick and buttons, and gets the state 30 times a second.
    The guest sees the court turned half round, so both players attack to the right and both are "team 0" on their own screen. */
 let guest=false,net=null,inSim=false;
-const NETV='11',PRE='bolapetang-v'+NETV+'-',SITE='https://aqilh8244-lgtm.github.io/game-bola/',RATE=1/30,ACTS=['',...Object.keys(KICK)],SKS=['',...Object.keys(TR)],PHS=['ko','play','goal','end'];
+const NETV='12',PRE='bolapetang-v'+NETV+'-',SITE='https://aqilh8244-lgtm.github.io/game-bola/',RATE=1/30,ACTS=['',...Object.keys(KICK)],SKS=['',...Object.keys(TR)],PHS=['ko','play','goal','end'];
 const NT=['jump','fall','dive','slide','stun','poke','trap','turn','throw','cheer','sad','tt','boost','rise'],PN=33,HN=28,PK_N=HN+PN*2*N;
 const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),QS=new URLSearchParams(location.search);
 const netEv=(...e)=>{if(net&&net.host)net.q.push(e)};
 /* sounds made by the match are heard on both phones */
 for(const k of Object.keys(sfx)){const f=sfx[k];sfx[k]=(...a)=>{if(inSim&&duo)netEv('x',k,...a);f(...a)}}
 const roomUrl=c=>(LOCAL||/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE)+'?bilik='+c;
-function peerOpts(){const b=LOCAL&&QS.get('broker');return b?{host:'localhost',port:+b,path:'/',config:{iceServers:[]}}:{}}
-const ERR={'peer-unavailable':'Bilik ini tak dijumpai. Minta kawan buka bilik baru.',network:'Tak dapat hubungi server penyambung. Semak internet, kemudian cuba lagi.','server-error':'Server penyambung tergendala. Cuba sekejap lagi.','browser-incompatible':'Pelayar ini tak menyokong main berdua. Guna Chrome terkini.',ice:'Dua telefon ini tak dapat bersambung. Cuba kedua-duanya guna WiFi, atau tukar rangkaian.',version:'Versi game tak sama. Kedua-dua telefon kena refresh page.',full:'Bilik ini dah penuh.',lost:'Sambungan dengan kawan terputus.'};
-function netStop(){const n=net;net=null;guest=false;duo=false;me=0;if(n){clearInterval(n.iv);clearTimeout(n.to);try{n.ev&&n.ev.send({k:'bye'})}catch(e){}setTimeout(()=>{try{n.peer.destroy()}catch(e){}},150)}netBar('')}
-function netFail(k){if(!net)return;netStop();inp.x=inp.z=inp.run=0;toMenu();dlg('<h2 class="h">Alamak</h2><p>'+(ERR[k]||ERR.network)+'</p>',[['Menu',()=>{}]])}
-const netBar=s=>{const e=$('#net');e.hidden=!s;e.textContent=s};
-function mkPeer(id){const p=id?new Peer(id,peerOpts()):new Peer(peerOpts());p.on('disconnected',()=>{if(net&&net.peer===p&&!p.destroyed)setTimeout(()=>{try{!p.destroyed&&p.disconnected&&p.reconnect()}catch(e){}},1500)});return p}
-document.addEventListener('visibilitychange',()=>{if(!net)return;try{if(!document.hidden&&net.peer.disconnected&&!net.peer.destroyed)net.peer.reconnect()}catch(e){}if(net.on)netSend({k:'hold',v:document.hidden?1:0})});
+/* several ways for two phones to find each other; the last ones relay the match when a phone company blocks a direct line */
+const ICE=[{urls:['stun:stun.l.google.com:19302','stun:stun.cloudflare.com:3478']},{urls:['turn:eu-0.turn.peerjs.com:3478','turn:us-0.turn.peerjs.com:3478','turn:eu-0.turn.peerjs.com:3478?transport=tcp','turn:us-0.turn.peerjs.com:3478?transport=tcp'],username:'peerjs',credential:'peerjsp'}];
+function peerOpts(){const b=LOCAL&&QS.get('broker');return b?{host:'localhost',port:+b,path:'/',config:{iceServers:[]}}:{config:{iceServers:ICE,sdpSemantics:'unified-plan'}}}
+/* seconds: silence before the match is held, before the guest dials again, before giving up (longer when the friend said he is only away for a moment) */
+const TALI={tahan:3,dail:5,cuba:9,tamat:90,rehat:240,masuk:150};
+const ERR={'peer-unavailable':'Bilik ini tak dijumpai. Minta kawan buka bilik baru.',network:'Tak dapat hubungi server penyambung. Semak internet, kemudian cuba lagi.','server-error':'Server penyambung tergendala. Cuba sekejap lagi.','browser-incompatible':'Pelayar ini tak menyokong main berdua. Guna Chrome terkini.',ice:'Dua telefon ini tak dapat bersambung. Cuba kedua-duanya guna WiFi, atau tukar rangkaian.',version:'Versi game tak sama. Kedua-dua telefon kena refresh page.',full:'Bilik ini dah penuh.',lost:'Sambungan dengan kawan terputus terlalu lama.',keluar:'Kawan dah keluar dari perlawanan.'};
+/* the room this phone is playing in, so that a refreshed page finds its way back */
+function ingatBilik(c){try{c?sessionStorage.setItem('bp-main',c+' '+Date.now()):sessionStorage.removeItem('bp-main')}catch(e){}}
+function bilikTadi(){try{const[c,t]=(sessionStorage.getItem('bp-main')||'').split(' ');if(c&&Date.now()-t<120000)return c}catch(e){}return''}
+function netStop(){const n=net;if(n&&!n.host)ingatBilik('');net=null;guest=false;duo=false;me=0;if(n){try{n.ev&&n.ev.send({k:'bye'})}catch(e){}setTimeout(()=>{try{n.peer.destroy()}catch(e){}},150)}netBar('');jagaSkrin();camUi()}
+function netFail(k){if(!net)return;const c=!net.host&&(k=='lost'||k=='ice'||k=='network')&&net.code;netStop();inp.x=inp.z=inp.run=0;if(rep)repEnd(1);toMenu();dlg('<h2 class="h">Alamak</h2><p>'+(ERR[k]||ERR.network)+'</p>',[...(c?[['Cuba sambung semula',()=>joinRoom(c)]]:[]),['Menu',()=>{}]])}
+/* keep the screen from going dark while two phones are joined */
+let kunci=null;async function jagaSkrin(){try{if(net&&!document.hidden){if(!kunci&&navigator.wakeLock){kunci=1;const k=await navigator.wakeLock.request('screen');kunci=k;k.addEventListener('release',()=>{if(kunci===k)kunci=null});if(!net)k.release()}}else if(kunci&&kunci.release)kunci.release()}catch(e){kunci=null}}
+const netBar=(s,b)=>{const e=$('#net');if(e.textContent!==s)e.textContent=s;e.hidden=!s;e.classList.toggle('tg',!!b)};
+function mkPeer(id){const p=id?new Peer(id,peerOpts()):new Peer(peerOpts());p.on('disconnected',()=>setTimeout(()=>sambungServer(p),1500));return p}
+function sambungServer(p){try{if(net&&net.peer===p&&!p.destroyed&&p.disconnected)p.reconnect()}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(!net)return;jagaSkrin();if(!document.hidden)sambungServer(net.peer);if(net.on)netSend({k:'hold',v:document.hidden?1:0})});
+/* one line to the friend. Words go over the reliable channel; stick and court go over a second, throw-away channel on the same line, so there is only one line that can drop */
+function talian(n,e){const old=n.ev;n.ev=e;n.putus=0;n.diam=0;n.baru=null;n.gagal=0;n.is=undefined;n.off=null;n.buf=[];n.pair=1;if(old&&old!==e)setTimeout(()=>{try{old.close()}catch(x){}},400);
+ try{const d=e.peerConnection.createDataChannel('st',{negotiated:true,id:100,ordered:false,maxRetransmits:0});d.binaryType='arraybuffer';d.onmessage=m=>{if(net!==n||n.st!==d)return;n.diam=0;(n.host?gotInput:gotState)(m.data)};n.st=d}catch(x){n.st=null}}
+const stOn=n=>n.st&&n.st.readyState=='open';
+/* once a second: say hello, notice silence, hold the match, dial again, and only after a long while give up */
+setInterval(()=>{const n=net;if(!n)return;if(!n.pair){if(!n.host){n.umur=(n.umur||0)+1;if(n.umur>TALI.masuk)return netFail(n.tiada?'peer-unavailable':'ice');dail(n)}return}
+ n.diam++;netSend({k:'ping',t:performance.now()});const sakit=n.putus||n.diam>TALI.tahan;
+ if(!n.host&&(n.putus||n.diam>TALI.dail))dail(n);
+ // the server that introduces phones to each other forgets a phone that changed network: tell it again
+ if(n.host&&sakit&&n.diam%12==8)try{const p=n.peer;if(p.destroyed)hostPeer(n);else if(!p.disconnected)p.disconnect()}catch(e){}
+ if(!n.on){if(n.host&&n.diam>15){n.pair=0;n.gid=null;n.ev=n.st=null;lobby()}else if(!n.host&&n.diam>TALI.tamat)netFail('lost');return}
+ if(!n.host&&n.diam<2)ingatBilik(n.code);const had=n.hold?TALI.rehat:TALI.tamat;if(n.diam>had)return netFail('lost');
+ if(sakit)n.pulih=1;else if(n.pulih){n.pulih=0;n.mula=time0()+1200}
+ if(mode=='done')return;netBar(n.hold?'Kawan berhenti sekejap. Perlawanan ditahan.':sakit?'Sambungan tersekat. Menyambung semula… '+max(0,had-n.diam|0):n.host&&!n.sedia?'Menunggu kawan siap…':'',1)},1000);
+const time0=()=>performance.now();
+/* the host holds the match while his friend is away, cut off or still loading the court */
+const netTahan=()=>{const n=net;if(!n||!n.host||!n.on)return false;if(!n.sedia&&time0()-n.goT>30000)n.sedia=1;return!!(n.hold||n.putus||n.diam>TALI.tahan||!n.sedia||time0()<(n.mula||0))};
+/* the page was closed or refreshed: a refresh is back within seconds, so the friend need not wait the full time */
+addEventListener('pagehide',()=>{if(net&&net.on)netSend({k:'tutup'})});
 const netSend=o=>{try{net.ev&&net.ev.open&&net.ev.send(o)}catch(e){}};
 
 /* ----- host ----- */
 function hostRoom(){netStop();if(!window.Peer)return dlg('<p>'+ERR['browser-incompatible']+'</p>',[['Menu',()=>{}]]);const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',c=[...crypto.getRandomValues(new Uint8Array(6))].map(v=>A[v%A.length]).join('');
- net={host:true,code:c,q:[],on:false,seen:0,acc:0,seq:0,ready:[0,0]};dlg('<h2 class="h">Lawan kawan</h2><p>Membuka bilik…</p>',[['Batal',netStop]]);
- const n=net;n.peer=mkPeer(PRE+c);n.to=setTimeout(()=>net===n&&!n.open&&netFail('network'),15000);
- n.peer.on('open',()=>{if(net!==n||n.open)return;n.open=1;clearTimeout(n.to);lobby()});
- n.peer.on('error',e=>{if(net===n&&!n.on&&!n.ev){if(e.type=='unavailable-id')return hostRoom();if(!n.open)netFail(e.type)}});
- n.peer.on('connection',cn=>{if(net!==n)return;if(cn.label=='st'){if(n.ev&&cn.peer===n.ev.peer){n.st=cn;cn.on('data',d=>{n.seen=performance.now();gotInput(d)})}else cn.close();return}
-  if(n.ev&&n.ev.open){cn.on('open',()=>{cn.send({k:'full'});setTimeout(()=>cn.close(),400)});return}
-  n.ev=cn;n.seen=performance.now();cn.on('open',()=>{cn.send({k:'hi',v:NETV,team:opt.me});if(!n.on)lobby('Kawan dah masuk, tunggu dia pilih pasukan…')});cn.on('data',d=>hostGot(d));cn.on('close',()=>{if(net!==n||n.ev!==cn)return;if(n.on)netFail('lost');else{n.ev=n.st=null;lobby()}})})}
+ net={host:true,code:c,q:[],on:false,diam:0,acc:0,seq:0,ready:[0,0]};jagaSkrin();dlg('<h2 class="h">Lawan kawan</h2><p>Membuka bilik…</p>',[['Batal',netStop]]);
+ const n=net;hostPeer(n);setTimeout(()=>net===n&&!n.open&&netFail('network'),20000)}
+function hostPeer(n){const p=n.peer=mkPeer(PRE+n.code);
+ p.on('open',()=>{if(net!==n||n.open)return;n.open=1;lobby()});
+ p.on('error',e=>{if(net!==n||n.open)return;if(e.type=='unavailable-id')return hostRoom();if(e.type!='network'&&e.type!='disconnected')netFail(e.type)});
+ p.on('connection',cn=>{if(net!==n)return;const g=cn.metadata&&cn.metadata.g;
+  // the friend who was here before may always come back; anybody else finds the room taken
+  if(n.gid&&g!==n.gid){cn.on('open',()=>{cn.send({k:'full'});setTimeout(()=>cn.close(),400)});return}
+  cn.on('open',()=>{if(net!==n||n.gid&&g!==n.gid)return cn.close();n.gid=g;talian(n,cn);if(n.on){n.sedia=0;n.goT=time0();n.hold=0;netSend({...n.go,k:'semula',f:mode=='play'?1:0})}else{cn.send({k:'hi',v:NETV,team:opt.me});lobby('Kawan dah masuk, tunggu dia pilih pasukan…')}});
+  cn.on('data',d=>{if(n.ev===cn)hostGot(d)});cn.on('close',()=>{if(net===n&&n.ev===cn)n.putus=1})})}
 function lobby(s){const u=roomUrl(net.code),t='Jom lawan aku main Bola Petang! Buka link ni dalam Chrome: '+u;
  dlg(`<h2 class="h">Lawan kawan</h2><p>${s||'Hantar link ini kepada kawan. Jangan tutup game ini.'}</p><div class="code h">${net.code}</div>`,s?[['Batal',()=>{netStop()}]]:[['WhatsApp',()=>{open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');lobby()}],['Salin link',()=>{const ok=()=>{lobby();$('#box p').textContent='Link dah disalin. Tampal kepada kawan.'},no=()=>{lobby();$('#box p').innerHTML='<input readonly class="lk" value="'+u+'">';$('.lk').select()};try{navigator.clipboard.writeText(u).then(ok,no)}catch(e){no()}}],['Batal',netStop]])}
-function hostGot(d){if(!net||!d)return;net.seen=performance.now();const k=d.k;
- if(k=='join'){const t=[0,1,2,3].includes(d.team)&&d.team!==opt.me?d.team:others()[0];net.team=t;net.sq=okSquad(d.sq)?d.sq:STARTER.slice();net.on=true;hostStart()}
+function hostGot(d){if(!net||!d)return;net.diam=0;const k=d.k;
+ if(k=='join'){if(net.on)return;const t=[0,1,2,3].includes(d.team)&&d.team!==opt.me?d.team:others()[0];net.team=t;net.sq=okSquad(d.sq)?d.sq:STARTER.slice();net.on=true;hostStart()}
  else if(k=='aksi'&&typeof d.b=='string'&&['R','S','P','T','G'].includes(d.b)){if(mode=='play'&&duo)as(1,()=>{if(Array.isArray(d.m))Object.assign(aimP,{on:1,use:d.m[0]?1:0,x:clamp(+d.m[1]||0,-L,L),z:clamp(+d.m[2]||0,-W,W)});else aimP.on=0;const q=d.g||{},g={h:clamp(+q.h||0,0,9),k:['up','down','left','right','p','s'].includes(q.k)?q.k:0,tap:q.tap?1:0,dbl:q.dbl?1:0};if(isFinite(q.a))g.a=+q.a;for(const n of['x','z','az','c'])if(n in q)g[n]=+q[n]||0;if(q.b)g.b=1;if(Array.isArray(q.v)&&q.v.length==2&&q.v.every(isFinite))g.v=[q.v[0]|0,+q.v[1]];
    if(d.b=='G')gelanggangIsyarat(g);else if(['d','u','s','x'].includes(d.e)&&(d.e!='s'||g.v))aksi(d.b,d.e,g)})}
  else if(k=='again'){net.ready[1]=1;if(net.ready[0])hostStart();else if(mode=='done')netBar('Kawan nak main lagi')}
- else if(k=='skip'){if(rep)repEnd(1)}else if(k=='hold')netBar(d.v?'Kawan berhenti sekejap…':'');else if(k=='bye'&&net.on)netFail('lost');else if(k=='ping')netSend({k:'pong',t:d.t})}
-function hostStart(){duo=true;guest=false;me=0;net.ready=[0,0];net.q=[];US[1]=null;$('#dlg').hidden=true;netBar('');tms=[-1,-1];netSend({k:'go',a:opt.me,b:net.team,sa:opt.sq,sb:net.sq,ct:net.ct=padangPilihan(),mm:opt.mm||2.5});US[1]={ctl:null,h2:{}};start()}
-function gotInput(d){if(!(d instanceof ArrayBuffer)&&!ArrayBuffer.isView(d))return;const a=new Int8Array(d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d);if(a.length<7||!duo)return;const u=US[1],s=a[0]&255;if(net.is!==undefined&&((s-net.is)&255)>128)return;net.is=s;let x=-a[1]/120,z=-a[2]/120;const m=hypot(x,z);if(m>1){x/=m;z/=m}u.ix=x;u.iz=z;u.ir=a[3]&1;u.ik=a[3]&2?1:0;u.am={on:a[3]&4?1:0,use:a[3]&8?1:0,x:-a[5]/120*L,z:-a[6]/120*W};const W4=['','up','down','left','right'],w=W4[a[4]&7]||0;if(u.charge>=0)u.fin=w;const y=W4[a[4]>>3&7]||0;if(u.passT>=0)u.pf=y}
+ else if(k=='skip'){if(rep)repEnd(1)}else if(k=='siap'){net.sedia=1;net.mula=time0()+500}else if(k=='tutup')net.diam=TALI.tamat-30;else if(k=='hold')kawanRehat(d.v);else if(k=='bye'){if(net.on)netFail('keluar');else{net.pair=0;net.gid=null;net.ev=net.st=null;lobby()}}else if(k=='ping')netSend({k:'pong',t:d.t})}
+function kawanRehat(v){const n=net;if(!v&&n.hold)n.mula=time0()+1200;n.hold=v?1:0;if(mode=='play')netBar(v?'Kawan berhenti sekejap. Perlawanan ditahan.':'',1)}
+function hostStart(){duo=true;guest=false;me=0;net.ready=[0,0];net.q=[];US[1]=null;$('#dlg').hidden=true;netBar('');tms=[-1,-1];net.sedia=0;net.goT=time0();net.go={a:opt.me,b:net.team,sa:opt.sq,sb:net.sq,ct:net.ct=padangPilihan(),mm:opt.mm||2.5};netSend({k:'go',...net.go});US[1]={ctl:null,h2:{}};start();camUi()}
+function gotInput(d){if(!(d instanceof ArrayBuffer)&&!ArrayBuffer.isView(d))return;const a=new Int8Array(d.buffer?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):d);if(a.length<7||!duo)return;const u=US[1],s=a[0]&255;if(net.is!==undefined&&((s-net.is)&255)>128)return;net.is=s;let x=-a[1]/120,z=-a[2]/120;const m=hypot(x,z);if(m>1){x/=m;z/=m}u.ix=x;u.iz=z;u.ir=a[3]&1;u.ik=a[3]&2?1:0;u.ce=a[3]&16?1:0;u.am={on:a[3]&4?1:0,use:a[3]&8?1:0,x:-a[5]/120*L,z:-a[6]/120*W};const W4=['','up','down','left','right'],w=W4[a[4]&7]||0;if(u.charge>=0)u.fin=w;const y=W4[a[4]>>3&7]||0;if(u.passT>=0)u.pf=y}
 const q16=(v,s)=>max(-32767,min(32767,Math.round(v*s)));
 function snapshot(){const a=new Int16Array(PK_N+2),ix=p=>p?P.indexOf(p):-1,T=performance.now()|0,u=US[1];let i=0;const w=v=>{a[i++]=v};
- w(T&0x7fff);w(PHS.indexOf(ph)|(golden?8:0)|(slow>0?16:0));w(score[0]);w(score[1]);w(min(32000,pts2[0]));w(min(32000,pts2[1]));w(q16(meter[0],1000));w(q16(meter[1],1000));w(q16(clock,100));w(ix(u.ctl));w(q16(u.charge,1000));w(q16(u.passT,1000));w(ix(recv));w(lastTeam);w(ix(scorer));
+ w(T&0x7fff);w(PHS.indexOf(ph)|(golden?8:0)|(slow>0?16:0));w(score[0]);w(score[1]);w(min(32000,pts2[0]));w(min(32000,pts2[1]));w(q16(meter[0],1000));w(q16(meter[1],1000));w(q16(clock,40));w(ix(u.ctl));w(q16(u.charge,1000));w(q16(u.passT,1000));w(ix(recv));w(lastTeam);w(ix(scorer));
  for(const k of['x','y','z','vx','vy','vz','ux','uz'])w(q16(B[k],k=='x'||k=='y'||k=='z'?1000:500));w(ix(B.own));w((B.shot>0?1:0)|(B.sup?2:0)|(B.curl?4:0)|(B.fake>0?8:0));w(q16(B.bt||0,1000));w(u&&u.udara?q16(u.udara.tb-time,1000):-9999);w(q16(u?u.bidik||0:0,1000));
  for(const p of P){const o=i,A=p.act,S=p.sk;w(q16(p.x,1000));w(q16(p.z,1000));w(q16(wrap(p.f),5000));w(q16(p.vx,500));w(q16(p.vz,500));w(q16(p.vl[0],200));w(q16(p.vl[1],200));w((p.def?1:0)|(p.run?2:0)|(p.tf?4:0)|(p.fool>0?8:p.fool<0?16:0)|(A&&A.done?32:0)|(A&&A.foot?64:0)|(S&&S.side>0?128:0)|(p.won>time?256:0)|(S&&S.good>0?512:0));
   for(const k of NT)w(q16(p[k]||0,1000));w(q16(p.dz||0,1000));w(A?ACTS.indexOf(A.k):0);w(A?q16(A.t,1000):0);w(A?q16(A.cx,1000):0);w(A?q16(A.cy,1000):0);w(A?q16(A.cz,1000):0);w(S?SKS.indexOf(S.k):0);w(S?q16(S.t,1000):0);w(q16(p.hh||0,1000));w(q16(p.dh||0,1000));w(p.dk|0);i=o+PN}
  return a.buffer}
 /* after each frame of the match: queue of events, then a snapshot */
-function hostTick(dt){const n=net;if(n.q.length){netSend({k:'e',q:n.q});n.q=[]}n.acc+=dt;if(!rep&&n.acc>=RATE){n.acc=n.acc>RATE*3?0:n.acc-RATE;const s=n.st;if(s&&s.open&&s.dataChannel&&s.dataChannel.bufferedAmount<6000)try{s.send(snapshot())}catch(e){}}
- if(n.on&&performance.now()-n.seen>9000)return netFail('lost')}
+function hostTick(dt){const n=net;if(n.q.length){netSend({k:'e',q:n.q});n.q=[]}n.acc+=dt;if(!rep&&n.acc>=RATE){n.acc=n.acc>RATE*3?0:n.acc-RATE;if(stOn(n)&&n.st.bufferedAmount<6000)try{n.st.send(snapshot())}catch(e){}}}
 
 /* ----- guest ----- */
-function joinRoom(code){netStop();if(!window.Peer)return dlg('<p>'+ERR['browser-incompatible']+'</p>',[['Menu',()=>{}]]);net={host:false,code,buf:[],on:false,seen:0,acc:0,tries:0,seq:0,off:null,fp:0,rtt:0};const n=net;
- dlg('<h2 class="h">Lawan kawan</h2><p>Menyambung ke bilik…</p>',[['Batal',netStop]]);n.peer=mkPeer();
- const dial=()=>{if(net!==n||n.ev&&n.ev.open)return;n.tries++;const e=n.ev=n.peer.connect(PRE+code,{label:'ev',reliable:true,serialization:'json'});e.on('open',()=>{clearTimeout(n.to);n.seen=performance.now();n.st=n.peer.connect(PRE+code,{label:'st',reliable:false,serialization:'raw'});n.st.on('data',gotState)});e.on('data',guestGot);e.on('close',()=>{if(net===n&&n.ev===e&&n.seen)netFail('lost')})};
- n.peer.on('open',()=>{if(!n.ev)dial()});n.to=setTimeout(()=>net===n&&!n.seen&&netFail(n.ev?'ice':'network'),45000);
- n.peer.on('error',e=>{if(net!==n||n.on)return;if(e.type=='peer-unavailable'){if(n.tries<8){$('#box p').textContent='Menunggu kawan buka semula game…';n.ev=null;setTimeout(dial,3000)}else netFail(e.type)}else if(!n.seen)netFail(e.type)})}
-function guestGot(d){if(!net||!d)return;net.seen=performance.now();const k=d.k;
+function joinRoom(code){netStop();if(!window.Peer)return dlg('<p>'+ERR['browser-incompatible']+'</p>',[['Menu',()=>{}]]);
+ // a name for this phone in this room, kept for as long as the tab lives: after a refresh the host still knows who it is
+ let g='';const K='bp-bilik-'+code;try{g=sessionStorage.getItem(K)||''}catch(e){}if(!g){g=[...crypto.getRandomValues(new Uint8Array(8))].map(v=>v.toString(16).padStart(2,'0')).join('');try{sessionStorage.setItem(K,g)}catch(e){}}
+ net={host:false,code,g,buf:[],late:[],on:false,diam:0,acc:0,seq:0,off:null,rtt:0,gagal:0};jagaSkrin();dlg('<h2 class="h">Lawan kawan</h2><p>Menyambung ke bilik…</p>',[['Batal',netStop]]);guestPeer(net)}
+function guestPeer(n){const old=n.peer;n.baru=null;const p=n.peer=mkPeer();if(old)try{old.destroy()}catch(e){}
+ p.on('open',()=>{if(net===n&&n.peer===p&&(!n.pair||n.putus||n.diam>TALI.tahan))dail(n)});
+ p.on('error',e=>{if(net!==n||n.peer!==p)return;if(e.type=='browser-incompatible')return netFail(e.type);if(e.type=='peer-unavailable'){n.baru=null;n.nanti=time0()+2500;if(!n.pair){n.tiada=1;const q=$('#box p');if(q)q.textContent='Menunggu kawan. Minta dia buka semula game Bola Petang di telefonnya…'}}})}
+/* the guest dials, the first time and again whenever the line has dropped. The old line stays until the new one is up */
+function dail(n){const now=time0(),p=n.peer;if(now<(n.nanti||0))return;if(n.baru){if(now-n.dlT<TALI.cuba*1000)return;const b=n.baru;n.baru=null;n.gagal++;try{b.close()}catch(e){}}
+ if(p.destroyed||n.gagal>=2){n.gagal=0;n.nanti=now+1500;return guestPeer(n)}
+ if(p.disconnected){n.nanti=now+2500;n.gagal+=.5;return sambungServer(p)}if(!p.open)return;
+ const e=p.connect(PRE+n.code,{label:'ev',reliable:true,serialization:'json',metadata:{g:n.g}});if(!e)return;n.baru=e;n.dlT=now;n.tiada=0;
+ e.on('open',()=>{if(net!==n||n.baru!==e)return e.close();talian(n,e)});e.on('data',d=>{if(net===n&&n.ev===e)guestGot(d)});
+ e.on('close',()=>{if(net!==n)return;if(n.ev===e)n.putus=1;if(n.baru===e){n.baru=null;n.nanti=time0()+1500}})}
+function guestGot(d){if(!net||!d)return;net.diam=0;const k=d.k;
  if(k=='full')netFail('full');else if(k=='hi'){if(d.v!==NETV)return netFail('version');net.theirs=d.team;pickTeam()}
- else if(k=='go'){net.on=true;guest=true;duo=false;me=0;net.buf=[];net.off=null;$('#dlg').hidden=true;netBar('');opt.mode=3;tempoh=clamp(+d.mm||2.5,1,15)*60;goCourt(d.ct,()=>{if(net)guestStart(d.b,d.a,okSquad(d.sb)?d.sb:opt.sq,okSquad(d.sa)?d.sa:STARTER)})}
+ else if(k=='semula'&&guest&&net.on&&(mode=='play'||mode=='done'&&!d.f)){netBar('');netSend({k:'siap'})}
+ else if(k=='go'||k=='semula'){net.on=true;net.hold=0;net.pulih=0;guest=true;duo=false;me=0;net.buf=[];net.off=null;$('#dlg').hidden=true;netBar('');opt.mode=3;tempoh=clamp(+d.mm||2.5,1,15)*60;goCourt(d.ct,()=>{if(net)guestStart(d.b,d.a,okSquad(d.sb)?d.sb:opt.sq,okSquad(d.sa)?d.sa:STARTER)})}
  else if(k=='e'){if(guest)for(const e of d.q||[])net.late.push([performance.now()+(net.lag||90),e])}
- else if(k=='res'){net.res=d}else if(k=='again')netBar('Kawan nak main lagi');else if(k=='hold')netBar(d.v?'Kawan berhenti sekejap…':'');else if(k=='bye'&&net)netFail('lost');else if(k=='pong')net.rtt=net.rtt?lerp(net.rtt,performance.now()-d.t,.3):performance.now()-d.t}
+ else if(k=='res'){net.res=d}else if(k=='again')netBar('Kawan nak main lagi');else if(k=='tutup')net.diam=TALI.tamat-30;else if(k=='hold')kawanRehat(d.v);else if(k=='bye')netFail('keluar');else if(k=='ping')netSend({k:'pong',t:d.t});else if(k=='pong')net.rtt=net.rtt?lerp(net.rtt,performance.now()-d.t,.3):performance.now()-d.t}
 function pickTeam(){dlg('<h2 class="h">Kawan ajak lawan!</h2><p>Pilih pasukan awak untuk mula.</p>',[0,1,2,3].filter(i=>i!=net.theirs).map(i=>[TEAMS[i].n,()=>{audio();if(opt.fs&&matchMedia('(pointer:coarse)').matches&&canFs()&&!isFs())goFs(true);dlg('<h2 class="h">Sedia…</h2><p>Menunggu perlawanan mula.</p>',[['Batal',()=>{netStop()}]]);netSend({k:'join',team:i,sq:opt.sq})}]));[...document.querySelectorAll('#box .mini button')].forEach((b,j)=>{const t=[0,1,2,3].filter(i=>i!=net.theirs)[j];b.style.background=TEAMS[t].c;b.style.borderColor='#fff'})}
-function guestStart(a,b,sa,sb){kiraMain();train=false;net.late=[];net.res=null;net.end=0;stickReset();lv=LV[1];inp.x=inp.z=inp.run=0;$('#menu').hidden=$('#skuad').hidden=true;$('#hud').hidden=$('#pad').hidden=false;$('#nb').hidden=true;$('.padu').classList.remove('tap');showCol();mode='play';tms=[-1,-1];setup(a,b,sa,sb);fsUi();view.reset=1;for(const e of['#big','#pop'])$(e).classList.remove('go');big('Mula!');hud()}
+function guestStart(a,b,sa,sb){netSend({k:'siap'});camUi();kiraMain();train=false;net.late=[];net.res=null;net.end=0;stickReset();lv=LV[1];inp.x=inp.z=inp.run=0;$('#menu').hidden=$('#skuad').hidden=true;$('#hud').hidden=$('#pad').hidden=false;$('#nb').hidden=true;$('.padu').classList.remove('tap');showCol();mode='play';tms=[-1,-1];setup(a,b,sa,sb);fsUi();view.reset=1;for(const e of['#big','#pop'])$(e).classList.remove('go');big('Mula!');hud()}
 /* the guest sees the court turned half round: directions and places are turned back before they are sent */
 function netAksi(b,e,g){if(ph!='play'&&b!='R')return;const q={...g};if(e=='d'){if(b=='S')fin=0;else if(b!='R'){pf=0;pb=b}}if(q.v)q.v=[q.v[0],q.v[0]==1||q.v[0]==4?wrap(q.v[1]+PI):q.v[1]];if(q.a!==undefined)q.a=wrap(q.a+PI);for(const n of['x','z','az'])if(n in q)q[n]=-q[n];netSend({k:'aksi',b,e,g:q,m:aimP.on?[aimP.use?1:0,-aimP.x,-aimP.z]:0})}
-function gotState(d){if(!net||!guest)return;const b=d instanceof ArrayBuffer?d:ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):null;if(!b||b.byteLength<PK_N*2)return;const a=new Int16Array(b),now=performance.now();net.seen=now;
+function gotState(d){if(!net||!guest)return;const b=d instanceof ArrayBuffer?d:ArrayBuffer.isView(d)?d.buffer.slice(d.byteOffset,d.byteOffset+d.byteLength):null;if(!b||b.byteLength<PK_N*2)return;const a=new Int16Array(b),now=performance.now();
  let t=a[0];const l=net.buf[net.buf.length-1];if(l){let dd=(t-(l.t&0x7fff))&0x7fff;if(dd>0x4000)return;if(!dd)return;t=l.t+dd}
  // clock offset: follow the quickest packets, drift slowly; the delay grows when packets arrive unevenly
  const o=now-t;if(net.off===null){net.off=o;net.jit=12}else{const late=o-net.off;net.jit=lerp(net.jit,abs(late),.06);net.off+=late<0?late*.5:late*.01}
  net.lag=clamp(38+net.jit*2.2,50,170);net.buf.push({t,a});if(net.buf.length>30)net.buf.shift()}
 const LX2=i=>i<0?-1:(i+N)%(2*N);
 function applyState(A,C,u){const a=C.a,b=A.a,L1=(i,s)=>lerp(b[i],a[i],u)/s,fl=a[1],np=PHS[fl&7];let i=0;
- if(np!=ph){if(np=='goal')goalT=time;if(np=='ko'){view.reset=0}ph=np}golden=fl&8?1:0;score[0]=a[3];score[1]=a[2];pts2[0]=a[5];pts2[1]=a[4];meter[0]=a[7]/1000;meter[1]=a[6]/1000;clock=a[8]/100;ctl=P[LX2(a[9])]||P[1];charge=a[10]/1000;if(charge<0)charge=-1;passT=a[11]/1000;if(passT<0)passT=-1;recv=P[LX2(a[12])]||null;lastTeam=1-a[13];scorer=P[LX2(a[14])]||P[1];bidik=-a[27]/1000;if(a[26]>-9000){const tb=time+a[26]/1000;udara=udara||{p:ctl,k:'voli'};udara.p=ctl;udara.tb=tb;udara.t1=tb+.22}else udara=null;
+ if(np!=ph){if(np=='goal')goalT=time;if(np=='ko'){view.reset=0}ph=np}golden=fl&8?1:0;score[0]=a[3];score[1]=a[2];pts2[0]=a[5];pts2[1]=a[4];meter[0]=a[7]/1000;meter[1]=a[6]/1000;clock=a[8]/40;ctl=P[LX2(a[9])]||P[1];charge=a[10]/1000;if(charge<0)charge=-1;passT=a[11]/1000;if(passT<0)passT=-1;recv=P[LX2(a[12])]||null;lastTeam=1-a[13];scorer=P[LX2(a[14])]||P[1];bidik=-a[27]/1000;if(a[26]>-9000){const tb=time+a[26]/1000;udara=udara||{p:ctl,k:'voli'};udara.p=ctl;udara.tb=tb;udara.t1=tb+.22}else udara=null;
  applyBody(a,b,u,-1)}
 /* players and ball between two stored states. g=-1 turns the court half round (guest), 1 leaves it (replay) */
 function applyBody(a,b,u,g){const X=g<0?LX2:i=>i,F=g<0?PI:0;
@@ -4867,18 +4910,17 @@ function applyBody(a,b,u,g){const X=g<0?LX2:i=>i,F=g<0?PI:0;
   const sk=SKS[a[c+6]];if(sk){const t=(b[c+6]==a[c+6]&&b[c+7]<=a[c+7]?lerp(b[c+7],a[c+7],u):a[c+7])/1000;if(!p.sk||p.sk.k!=sk||t<p.sk.t-.12){p.did={k:sk,t:time};p.sn=(p.sn||0)+1}p.sk={k:sk,t,d:SKD[sk],side:m&128?1:-1,good:m&512?1:0}}else p.sk=null;p.hh=a[c+8]/1000;p.dh=a[c+9]/1000;p.dk=a[c+10]}}
 function guestTick(dt){const n=net,now=performance.now();time+=dt;
  // stick and swipe go out 30 times a second
- n.acc+=dt;if(n.acc>=RATE){n.acc=0;const W4=[0,'up','down','left','right'],a=new Int8Array(7);a[0]=n.seq=(n.seq+1)&255;a[1]=q16(inp.x,120);a[2]=q16(inp.z,120);a[3]=(inp.run?1:0)|(inp.kb?2:0)|(aimP.on?4:0)|(aimP.use?8:0);a[5]=q16(aimP.x/L,120);a[6]=q16(aimP.z/W,120);a[4]=max(0,W4.indexOf(fin))|max(0,W4.indexOf(pf))<<3;if(n.st&&n.st.open)try{n.st.send(a.buffer)}catch(e){}}
- if(now-(n.pg||0)>2000){n.pg=now;netSend({k:'ping',t:now})}
+ n.acc+=dt;if(n.acc>=RATE){n.acc=0;const W4=[0,'up','down','left','right'],a=new Int8Array(7);a[0]=n.seq=(n.seq+1)&255;a[1]=q16(inp.x,120);a[2]=q16(inp.z,120);a[3]=(inp.run?1:0)|(inp.kb?2:0)|(aimP.on?4:0)|(aimP.use?8:0)|(endOn()?16:0);a[5]=q16(aimP.x/L,120);a[6]=q16(aimP.z/W,120);a[4]=max(0,W4.indexOf(fin))|max(0,W4.indexOf(pf))<<3;if(stOn(n))try{n.st.send(a.buffer)}catch(e){}}
  while(n.late.length&&n.late[0][0]<=now){const e=n.late.shift()[1];if(e[0]=='r')repStart();else if(e[0]=='s')say(e[1],e[2]||'');else if(e[0]=='b')big(e[1]);else if(e[0]=='c')comboShow(...e.slice(1));else if(e[0]=='p')padShake();else if(e[0]=='m'&&JN[e[1]])showMove(e[1]);else if(e[0]=='x'&&sfx[e[1]])sfx[e[1]](...e.slice(2))}
  const b=n.buf;if(rep&&b.length&&(b[b.length-1].a[1]&7)==0)repEnd(1);if(!rep&&b.length>1){const T=now-n.off-n.lag;while(b.length>2&&b[1].t<=T)b.shift();const u=clamp((T-b[0].t)/(b[1].t-b[0].t),0,1.6);applyState(b[0],b[1],u);assign();hintT-=0;stickHint(dt,ctl,B.own===ctl&&!ctl.kp&&ph=='play');if(B.sup)puff(B.x,B.y,B.z,2,1,FIRE)}
- if(now-n.seen>9000)return netFail('lost');
  if(n.res&&!n.end&&now-(n.resAt||(n.resAt=now))>250){n.end=1;const r=n.res;n.res=n.resAt=null;score=[r.sc[1],r.sc[0]];pts2=[r.pt[1],r.pt[0]];const f=x=>[x[1],x[0]];Object.assign(stat,{sh:f(r.sh),pos:f(r.pos),tr:f(r.tr)});netResult()}}
 /* result on both phones; a rematch starts when both ask for one */
 function netResult(){mode='done';$('#pad').hidden=true;const w=score[0]-score[1],r=(a,n,b)=>`<b>${a}</b><span>${n}</span><b>${b}</b>`,pc=Math.round(stat.pos[0]/(stat.pos[0]+stat.pos[1])*100);
  if(net.host)netSend({k:'res',sc:score,pt:pts2,sh:stat.sh,pos:stat.pos,tr:stat.tr});
  dlg(`<h2 class="h">${w>0?'Menang!':w<0?'Kalah kali ini':'Seri'}</h2><div class="fs h">${score[0]} - ${score[1]}</div><p>${w>0?'Kawan awak belanja cendol.':w<0?'Awak belanja cendol.':'Bayar cendol asing-asing.'}</p><div class="st">${r(pc+'%','Milikan bola',100-pc+'%')}${r(stat.sh[0],'Rembatan',stat.sh[1])}${r(stat.tr[0],'Gelecek menjadi',stat.tr[1])}${r(pts2[0],'Mata gaya',pts2[1])}</div>${payout()}`,[['Main lagi',()=>{if(!net)return toMenu();netSend({k:'again'});if(net.host){net.ready[0]=1;if(net.ready[1])return hostStart()}dlg('<h2 class="h">Main lagi</h2><p>Menunggu kawan setuju…</p>',[['Menu',()=>{netStop();toMenu()}]])}],['Menu',()=>{netStop();toMenu()}]])}
-/* while the result is up the match is not running, so keep the line alive */
-setInterval(()=>{if(!net||!net.on)return;if(mode!='play'){netSend(net.host?{k:'pong',t:0}:{k:'ping',t:performance.now()});if(performance.now()-net.seen>15000)netFail('lost')}},2000);
+/* a camera button in a match against a friend. Each phone keeps its own view */
+function camUi(){$('#km').hidden=!(net&&net.on)}
+let kmT=0;$('#km').onclick=()=>{sfx.ui();nextCam();const e=$('#kmT');e.textContent=camName();e.hidden=false;clearTimeout(kmT);kmT=setTimeout(()=>e.hidden=true,1300)};
 
 /* ===== 096-kerjaya.js ===== */
 /* ---------- career: who comes next, how strong they are, what a match is worth. The tiers themselves are data in 016-daerah ---------- */
@@ -5057,7 +5099,7 @@ $('#fsH').onclick=()=>{sfx.ui();opt.fs=1;save();goFs()};
 for(const n of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(n,fsUi);fsUi();
 $('#play').onclick=()=>{audio();sfx.ui();save();if(opt.fs&&matchMedia('(pointer:coarse)').matches&&canFs()&&!isFs())goFs(true);
  if(opt.mode==1)return start();pilihPadang(opt.mode==3?hostRoom:start)};
-function pause(){if(net&&net.on){if(mode=='play'&&$('#dlg').hidden&&!document.hidden)dlg('<h2 class="h">Keluar?</h2><p>Perlawanan tetap berjalan.</p>',[['Sambung',()=>{}],['Keluar',()=>{netStop();toMenu()}]]);return}if(mode!='play'||ph=='end')return;mode='pause';charge=-1;inp.x=inp.z=inp.run=0;dlg('<h2 class="h">Rehat minum air</h2><p>Mak Jah belanja sirap.</p>',[['Sambung',()=>{mode='play'}],[camName(),()=>{nextCam();mode='play'}],[opt.norep?'Replay: Tutup':'Replay: Ada',()=>{opt.norep^=1;save();mode='play'}],['Ulang',start],['Menu',toMenu]])}
+function pause(){if(net&&net.on){if(mode=='play'&&$('#dlg').hidden&&!document.hidden)dlg('<h2 class="h">Lawan kawan</h2><p>Perlawanan tetap berjalan.</p>',[['Sambung',()=>{}],[camName(),()=>{nextCam();pause()}],['Keluar',()=>{netStop();toMenu()}]]);return}if(mode!='play'||ph=='end')return;mode='pause';charge=-1;inp.x=inp.z=inp.run=0;dlg('<h2 class="h">Rehat minum air</h2><p>Mak Jah belanja sirap.</p>',[['Sambung',()=>{mode='play'}],[camName(),()=>{nextCam();mode='play'}],[opt.norep?'Replay: Tutup':'Replay: Ada',()=>{opt.norep^=1;save();mode='play'}],['Ulang',start],['Menu',toMenu]])}
 $('#pz').onclick=pause;document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();ac&&ac.suspend()}else ac&&ac.resume()});
 function result(){mode='done';$('#pad').hidden=true;const w=score[0]-score[1],pc=Math.round(stat.pos[0]/(stat.pos[0]+stat.pos[1])*100),K=kjM?kjHasil(kjM,score[0],score[1]):null,pay=payout(K?K.cup:0);
  const h=K?K.h:w>0?'Menang!':w<0?'Kalah kali ini':'Seri',line=K?K.t:w>0?'Balik mandi dulu, esok sambung.':w<0?'Mak dah panggil balik. Esok balas dendam.':'Esok petang kita sambung.';save();const r=(a,n,b)=>`<b>${a}</b><span>${n}</span><b>${b}</b>`;if(K&&K.cup){sfx.sup();sfx.cheer(1.5)}
@@ -5065,7 +5107,7 @@ function result(){mode='done';$('#pad').hidden=true;const w=score[0]-score[1],pc
 
 /* fonts first: the graffiti and shirt numbers are painted with them */
 const fontsIn=document.fonts?Promise.race([Promise.all(['400 40px "Lilita One"','400 40px "Protest Strike"','700 20px Rubik','500 14px Rubik'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{}):Promise.resolve();
-Promise.all([fontsIn,...decoding]).then(()=>setCourt(opt.ct||'padang')).then(()=>{layout();menuText();demo(1);warm();applyGfx();$('#play').disabled=false;menuText();requestAnimationFrame(t=>{lt=t;loop(t)});const c=(QS.get('bilik')||'').toUpperCase();if(/^[A-Z0-9]{6}$/.test(c)){opt.mode=3;menuText();try{history.replaceState(null,'',location.pathname)}catch(e){}joinRoom(c)}});
+Promise.all([fontsIn,...decoding]).then(()=>setCourt(opt.ct||'padang')).then(()=>{layout();menuText();demo(1);warm();applyGfx();$('#play').disabled=false;menuText();requestAnimationFrame(t=>{lt=t;loop(t)});const c=(QS.get('bilik')||bilikTadi()).toUpperCase();if(/^[A-Z0-9]{6}$/.test(c)){opt.mode=3;menuText();try{history.replaceState(null,'',location.pathname)}catch(e){}joinRoom(c)}});
 const act2={};
 window.__bp={lukis,set recv(v){recv=v},get time(){return time},get udara(){return udara},get bidik(){return bidik},rancangDinding,hadapDinding,masaUdara,titik,cincin,inflate,b64,buka,DUNIA,aksi,isyaratTick:()=>isyaratTick(),konteks,gelanggangIsyarat,tukar,maju,get tekan(){return tekan},get lockT(){return lockT},set lockT(v){lockT=v},
  // old test scripts speak in button names
@@ -5084,7 +5126,7 @@ const kiraMain=()=>{kira('main-'+['terus','kerjaya','latihan','lawan-kawan'][opt
 /* ===== 11-versi.js ===== */
 /* ---------- always the newest version ----------
    Phones keep an old copy of the page. While the menu is up the game asks the site for its version number; if that is newer, it opens the page again under a new address, which no old copy can answer. Never during a match, never twice for the same version */
-const VER='17.0';
+const VER='17.1';
 async function semakVersi(){if(!/github\.io$/.test(location.hostname)&&!LOCAL||mode!='menu'||net||!$('#dlg').hidden)return;try{const r=await fetch('versi.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d+(\.\d+)+$/.test(v)||v===VER||QS.get('v')===v)return;const n=q=>q.split('.').reduce((a,b)=>a*1000+ +b,0);if(n(v)<=n(VER)||mode!='menu'||net||!$('#dlg').hidden)return;const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u)}catch(e){}}
 semakVersi();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semakVersi()});
 
