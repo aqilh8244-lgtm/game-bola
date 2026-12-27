@@ -226,7 +226,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
  <h1 class="ttl"><img alt="Bola Petang"></h1>
  <div class="modes" role="radiogroup" aria-label="Mod"></div>
  <div class="opts"><p>Versi
-17.2</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
+17.3</p><button id="oV"></button><button id="oG"></button><button id="oM"></button><button id="oH">Cara
 main</button><button id="fsM"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fbf3e2" stroke-width="2.4"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><span>Skrin penuh</span></button></div>
  <div class="bar">
   <div class="row" data-o="me"><span>Pasukan</span><button><svg viewBox="0 0 12 18"><path d="M10 2L3 9l7 7"/></svg></button><div class="v"></div><button><svg viewBox="0 0 12 18"><path d="M2 2l7 7-7 7"/></svg></button></div>
@@ -3198,6 +3198,7 @@ const MODES=['Main terus','Kerjaya','Latihan skill','Lawan kawan'];
 const GOLS={biasa:['Biasa',0],kuat:['Kuat',200],lengkung:['Lengkung',400],cungkil:['Cungkil',600],tumit:['Tumit',700],terus:['Rembat terus',400],voli:['Voli',700],tanduk:['Tanduk',600],gunting:['Gunting',1200],libas:['Libas',1000],selam:['Tanduk menyelam',900],padu:['Padu',500],gaya:['Lepas skill',500],dinding:['Lantunan dinding',800]};
 const KG={close:'biasa',shot:'biasa',power:'kuat',finesse:'lengkung',chip:'cungkil',heel:'tumit',quick:'terus',voli:'voli',tanduk:'tanduk',gunting:'gunting',libas:'libas',selam:'selam',dinding:'dinding'};
 /* aim: how far (radians) a team-mate or the goal may lie from the stick and still draw the ball; past that it goes where the stick points, wall or no wall */
+const TEKAN={jarak:1.02,tarik:4.2,kemudi:.55,pecut:24,capai:1.5,cepat:.1,sabar:.32,lagi:.9}; // TACKLE held: metres he stands off, how hard he closes, share of the stick, how sharply he moves, how near he goes in, seconds of waiting when the ball is loose or close, seconds between tries
 const KUTIP={jarak:3.8,capai:1.12}; // how far a loose ball draws him, and how far his boot reaches for it when nobody contests it
 const KIPER={sabar:7,depan:6,sisi:5.2,dekat:20,jauh:28,lari:5.5}; // your keeper: seconds before he decides alone, metres he may leave his line and go across, a kick held short and long
 const HAD={pas:.87,depan:1.3};
@@ -4053,7 +4054,7 @@ function dispose(){for(const p of P){scene.remove(p.m.g,p.sh);p.m.m.material.map
 let sqKey='',foeLv=null; // foeLv: level and extra points of the other side in a career match
 function setup(a,b,sa=opt.sq,sb=rivals(b,opt.sq),foe=null){if(rep)repEnd(0);REEL.length=0;const key=[a,b,sa,sb].join();foeLv=foe;if(P.length&&key==sqKey&&tms[0]==a&&tms[1]==b){}else{dispose();tms=[a,b];sqKey=key;for(let t=0;t<2;t++)for(let i=0;i<N;i++){const p={t,i,kp:i==0,c:WATAK[(t?sb:sa)[i]],name:WATAK[(t?sb:sa)[i]].n,m:makeBody(WATAK[(t?sb:sa)[i]],tms[t]),sh:mkSh(),x:0,z:0,f:0};P.push(p)}for(const p of P){p.vx=p.vz=p.sp=0;initAnim(p)}}
  score=[0,0];pts2=[0,0];meter=[0,0];stat={sh:[0,0],pos:[.01,.01],tr:[0,0],tk:[0,0],tch:0,lost:0,pa:[0,0],pc:[0,0],one:[0,0]};clock=tempoh;golden=0;for(const p of P){const o=foeLv&&foeLv.both||p.t&&foeLv;p.plv=duo||guest?1:p.t?o?o.plv:1:undefined;p.plus=p.t&&o?o.plus:0;p.con=0}ph='ko';setStats(P);hudNames();kickoff(rnd()<.5?0:1)}
-const ZERO={ikut:null,lr:null,lt:0,lekang:0,awas:0,senggol:0,sisi:0,vx:0,vz:0,sp:0,mx:0,mz:0,run:0,stun:0,fall:0,slide:0,poke:0,dive:0,dz:0,trap:0,turn:0,throw:0,cheer:0,sad:0,act:null,sk:null,skc:0,tch:0,tt:0,tf:0,boost:0,fool:0,fz:0,nk:0,th:0,rt:0,def:0,go:0,jump:0,did:null,safe:0,off:0,dash:0,rest:0,rise:0,dh:0,dk:0,thr:null,bal:1,qk:null,tkc:null,log:null,spot:null,sc:0,ret:0,retTo:null,gave:null,ax:0,az:0,ls:0,lx:1,lz:0};
+const ZERO={hv:null,hd:0,siap:0,ikut:null,lr:null,lt:0,lekang:0,awas:0,senggol:0,sisi:0,vx:0,vz:0,sp:0,mx:0,mz:0,run:0,stun:0,fall:0,slide:0,poke:0,dive:0,dz:0,trap:0,turn:0,throw:0,cheer:0,sad:0,act:null,sk:null,skc:0,tch:0,tt:0,tf:0,boost:0,fool:0,fz:0,nk:0,th:0,rt:0,def:0,go:0,jump:0,did:null,safe:0,off:0,dash:0,rest:0,rise:0,dh:0,dk:0,thr:null,bal:1,qk:null,tkc:null,log:null,spot:null,sc:0,ret:0,retTo:null,gave:null,ax:0,az:0,ls:0,lx:1,lz:0};
 function kickoff(t){for(const p of P){const d=dirOf(p.t);Object.assign(p,ZERO);p.out=train&&((p.t==1)!==p.kp||p.i==3);p.m.g.visible=p.sh.visible=!p.out;[p.x,p.z]=p.kp?[-d*(L-.9),0]:p.i==3?[-d*(p.t==t?8.5:11),p.t==t?-2.5:1.5]:p.i==1?[-d*(p.t==t?.8:4.6),p.t==t?0:.8]:[-d*(p.t==t?3.5:8),p.t==t?5:-3.4];p.f=atan2(d,0);if(p.out){p.x=0;p.z=70}plantFeet(p)}
  Object.assign(B,{x:0,y:R,z:0,vx:0,vy:0,vz:0,own:P[t*N+1],shot:0,sup:0,cd:0,hold:0,last:P[t*N+1],curl:0,drag:0,ps:null});lastTeam=t;ctl=P[1];recv=null;buf=null;ph='ko';pt=1.1;charge=-1;passT=-1;slow=0;cb=newCombo();prs=0;udara=null;B.skr=null;B.gaya=B.lantun=B.din=0;helpT=lockT=runT=0;tekan=tekan.R&&tekan.R.dn?{R:{m:'',t:time,dn:1}}:{};comboShow(0);if(duo){const o=US[1];US[1]={...freshUser(1),ix:o.ix||0,iz:o.iz||0,ir:o.ir||0,ik:o.ik||0,am:o.am||{on:0,x:0,z:0,use:0}}}if(train)drill()}
 /* practice: put the ball back at your feet somewhere in the attacking half */
@@ -4163,7 +4164,7 @@ function awasi(p,m,own){if(own||p.kp||p.run||p.out||!B.own&&role[p.t].on===p||re
 function move1(p,dt){if(p.out)return;for(const k of['senggol','jump','safe','stun','slide','skc','dive','poke','trap','turn','throw','boost','nk','tt','fall','rise','dash'])if(p[k]>0)p[k]-=dt;if((p.bal??1)<1)p.bal=min(1,p.bal+dt*FREE.regen);if(p.thr&&p.throw<.25){const f=p.thr;p.thr=null;if(B.own===p)f()}
  if(p.kp&&p.dive<=0&&p.dvd){p.dvd=0;if(p.dk<2)p.rise=has(p,'topi')?.95:.6}if(p.dive>0)p.dvd=1;if(p.act)doAct(p,dt);if(p.sk)doSkill(p,dt);if(p.poke>0)doPoke(p);
  const own=B.own===p,m=hypot(p.mx,p.mz),tf=(slowT(p.t)?lv.v:1)*p.spd,dash=has(p,'kilat')&&p.run?1.05:1;const you=isUser(p)&&!ctlHunt(p.t);let top=laju(p,m);p.awas=awasi(p,m,own);if(p.awas){const e=abs(wrap(atan2(p.mx,p.mz)-p.f));top=min(top,MOVE.run*(e>2?PUSING.undur:e>.9?PUSING.sisi:1))}if(own&&p.lekang>0&&!p.act&&!p.sk)top*=1-.42*min(1,p.lekang*1.1);top*=tf*dash*(own?p.run?dash>1?1:MOVE.ballSprint:MOVE.ball:1)*(p.dash>0&&!own?1.24:p.boost>0?1.12:p.off?1.08:1)*(p.kp?has(p,'sapu')?1.22:1.05:1);
- const o=B.own;p.def=!own&&!p.kp&&!p.run&&o&&o.t!=p.t&&!o.kp&&dist(p,B)<3.6&&ph=='play'&&!p.act&&can(p)?1:0;if(p.def)top*=MOVE.stance;
+ const o=B.own;const hv=p.hv;p.hv=null;p.def=hv&&p.hd&&!own&&can(p)?1:!own&&!p.kp&&!p.run&&o&&o.t!=p.t&&!o.kp&&dist(p,B)<3.6&&ph=='play'&&!p.act&&can(p)?1:0;if(p.def)top*=MOVE.stance;
  let dx=m>.12?p.mx/m*top:0,dz=m>.12?p.mz/m*top:0,ac=MOVE.accel*(you?1.55:1)*(1+.16*p.A[0])*(1-.45*min(1,p.sp/6.5)),free=1;
  if(p.fall>0){dx=dz=0;ac=p.fall>.5?7:20;free=0}else if(p.slide>0){free=0;const s=p.slide>.2?6.2*(.55+.45*min(1,(p.slide-.2)/.25)):.6;dx=sin(p.f)*s;dz=cos(p.f)*s;ac=p.slide>.2?70:26;if(p.slide>.2&&rnd()<.5)puff(p.x+sin(p.f)*.7,.04,p.z+cos(p.f)*.7,1,1.2,DUST);tackleHit(p)}
  else if(p.dive>0){free=0;dx=0;dz=p.dive>.32?p.dz*3.6:0;ac=60}
@@ -4173,6 +4174,7 @@ function move1(p,dt){if(p.out)return;for(const k of['senggol','jump','safe','stu
  else if(p.sk&&p.sk.k=='timang'){const v=m>.12?min(1,m)*(p.run?3.9:3.2)*tf:0;dx=m>.12?p.mx/m*v:0;dz=m>.12?p.mz/m*v:0;ac=15}
  else if(p.sk&&SK[p.sk.k]){const S=p.sk,K=SK[S.k],[a,c]=K.mv(min(1,S.t/S.d),S.side),k=clamp(S.sp/4.4,.72,1.2);if(K.keep){dx=S.ux*c*k;dz=S.uz*c*k}else{dx=(a*cos(S.f0)+c*sin(S.f0))*k;dz=(-a*sin(S.f0)+c*cos(S.f0))*k}ac=34}
  else if(p.sk){const S=p.sk,s=S.k=='pelangi'?max(3,S.sp):S.k=='gasing'?2.6:S.k=='langkah'?min(2.8,S.sp):S.k=='belut'?(S.t>S.d*.3?5.2:1.4):3.9;dx=S.ux*s+(S.k=='kaki'?S.uz*S.side*-2.5:0);dz=S.uz*s+(S.k=='kaki'?-S.ux*S.side*-2.5:0);ac=30}
+ else if(hv&&!own&&!(p.geser>0)&&!(p.poke>.2)&&!(p.trap>0)){free=0;const k=tf*dash;dx=hv[0]*k;dz=hv[1]*k;ac=TEKAN.pecut}
  else if(p.geser>0){p.geser-=dt;free=0;dx=p.gx*6.3;dz=p.gz*6.3;ac=60}
  else if(p.poke>.2){if(p.au&&B.own&&B.own.t!=p.t){const T=p.dk==5?B.own:B,x=T.x+T.vx*.08-p.x,z=T.z+T.vz*.08-p.z,m=hypot(x,z)||1,v=m>.6?max(p.sp,p.au==2?PRESS.lunge:AUTO.lunge):2.5;dx=x/m*v;dz=z/m*v}else{dx*=.8;dz*=.8}}
  else if(p.trap>0){dx*=.62;dz*=.62}
@@ -4186,7 +4188,7 @@ function move1(p,dt){if(p.out)return;for(const k of['senggol','jump','safe','stu
  {const k=min(1,dt*9),gx=ax/dt,gz=az/dt;p.vl[0]+=(clamp(gx*cos(p.f)-gz*sin(p.f),-20,20)-p.vl[0])*k;p.vl[1]+=(clamp(gx*sin(p.f)+gz*cos(p.f),-20,20)-p.vl[1])*k}
  p.x+=p.vx*dt;p.z+=p.vz*dt;const X=L-.42,Z=W-.42;if(abs(p.x)>X){p.x=sign(p.x)*X;p.vx*=.2}if(abs(p.z)>Z){p.z=sign(p.z)*Z;p.vz*=.2}p.sp=hypot(p.vx,p.vz);if(ph=='play')tenaga(p,dt);
  // facing
- if(p.fall<=0&&p.slide<=0&&p.dive<=0&&!p.act&&!(p.sk&&SK[p.sk.k]&&(SK[p.sk.k].turn))&&!(p.throw>0)){let a=p.f;const tb=atan2(B.x-p.x,B.z-p.z);if(p.kp)a=own?isUser(p)&&p.arah!==undefined&&time-p.arahT<1.5?p.arah:atan2(dirOf(p.t),0):tb;else if(p.def||p.awas||p.poke>0||p.geser>0)a=tb;else if(p.sk)a=SK[p.sk.k]?p.sk.f0:atan2(p.sk.ux,p.sk.uz);else if(dv>.6)a=atan2(dx*.65+p.vx*.35,dz*.65+p.vz*.35);else if(p.sp>1.2)a=atan2(p.vx,p.vz);else if(!own)a=tb;
+ if(p.fall<=0&&p.slide<=0&&p.dive<=0&&!p.act&&!(p.sk&&SK[p.sk.k]&&(SK[p.sk.k].turn))&&!(p.throw>0)){let a=p.f;const tb=atan2(B.x-p.x,B.z-p.z);if(p.kp)a=own?isUser(p)&&p.arah!==undefined&&time-p.arahT<1.5?p.arah:atan2(dirOf(p.t),0):tb;else if(p.def||p.awas||p.poke>0||p.geser>0){a=tb;if(p.def&&p.hd&&p.sp>3.6&&!(p.poke>0)){const v=atan2(p.vx,p.vz),l=lerp(1.6,.8,clamp((p.sp-3.6)/1.2,0,1));a=v+clamp(wrap(tb-v),-l,l)}}else if(p.sk)a=SK[p.sk.k]?p.sk.f0:atan2(p.sk.ux,p.sk.uz);else if(dv>.6)a=atan2(dx*.65+p.vx*.35,dz*.65+p.vz*.35);else if(p.sp>1.2)a=atan2(p.vx,p.vz);else if(!own)a=tb;
   const w=lerp(MOVE.turnSlow,MOVE.turnFast,min(1,p.sp/5.6))*(p.turn>0?1.4:1)*(you?1.35:1)*(1+.18*p.A[3]),q=wrap(a-p.f);p.f+=clamp(q*11*dt,-w*dt,w*dt)}}
 function tackleHit(p){if(p.hit||p.slide<.18)return;const fx=p.x+sin(p.f)*.75,fz=p.z+cos(p.f)*.75,o=B.own;if(hypot(B.x-fx,B.z-fz)<.72&&B.y<.6&&!(o&&o.kp)){p.hit=1;if(o===p)return;if(o&&o.t!=p.t&&!isUser(p)&&human(o.t)&&(o.sk||rnd()>RIVAL.slide))return;if(o&&o.t!=p.t){if(dist(o,p)<1.35)dropped(o,sin(p.f)*2.2,cos(p.f)*2.2);stat.tk[p.t]++;award(p.t,150,'TERJAHAN BERSIH');shake=max(shake,.18)}B.own=null;B.last=p;lastTeam=p.t;B.cd=.15;B.vx=sin(p.f)*5.2;B.vz=cos(p.f)*5.2;B.vy=1.2;B.shot=0;B.curl=0;B.drag=.8;sfx.kick(.4)}
  else if(o&&o.t!=p.t&&!o.kp&&hypot(o.x-fx,o.z-fz)<.42){p.hit=1;dropped(o,sin(p.f)*2.4,cos(p.f)*2.4);B.own=null;B.cd=0;sfx.slide()}}
@@ -4291,12 +4293,19 @@ function keeper(p,dt){const d=dirOf(p.t),gx=-d*L,own=B.own;p.run=0;if(p.dive>0)r
 function ikutKiper(){const o=B.own,c=ctl;if(o&&o.kp&&o.t===me){if(c!==o&&!o.thr&&!o.act){ctl=o;o.kpT=o.kp0=time;swT=.6}}else if(c.kp&&!c.act&&!c.thr){const l=P.filter(q=>q.t===me&&!q.kp&&!q.out),r1=recv&&recv.t===me&&!recv.kp?recv:near(B,l)[0];if(r1){ctl=r1;swT=.6}}}
 function userStep(dt){if(!train)ikutKiper();comboStep(dt);if(chainT>0){chainT-=dt;if(chainT<=0)chain=0}if(buf&&(buf.t-=dt)<=0)buf=null;if(buf&&buf.k=='shoot')airShot(ctl);aksiTick(dt);
   // your man goes for the ball by himself when he is close enough to reach it; TACKLE still works for a slide or an earlier try
-  autoT-=dt;{const c=ctl,w=B.own;if(w&&w.t!==me&&!w.kp&&can(c)&&!c.act&&dist(c,B)<AUTO.reach&&B.y<.8){nearT+=dt;if(nearT>AUTO.react&&autoT<=0&&w.safe<=0&&!(c.poke>0)){poke(c,1);autoT=AUTO.again}}else nearT=0;if(prs&&w&&w.t!==me&&autoT<=0&&dist(c,w)<1.9&&w.safe<=0&&nick(c))autoT=.62}
+  autoT-=dt;{const c=ctl,w=B.own;if(!prs&&w&&w.t!==me&&!w.kp&&can(c)&&!c.act&&dist(c,B)<AUTO.reach&&B.y<.8){nearT+=dt;if(nearT>AUTO.react&&autoT<=0&&w.safe<=0&&!(c.poke>0)){poke(c,1);autoT=AUTO.again}}else nearT=0;if(prs&&w&&w.t!==me&&!w.kp&&dist(c,B)<TEKAN.capai&&w.safe<=0&&can(c)&&!(c.poke>0)){c.siap+=dt;if(autoT<=0&&c.siap>(dist(w,B)>.62?TEKAN.cepat:TEKAN.sabar)&&nick(c)){autoT=TEKAN.lagi;c.siap=0}}else if(c.siap>0)c.siap=max(0,c.siap-dt*2)}
   swT-=dt;const o=B.own;if(!(o&&o.t===me)&&swT<=0&&!ctl.act){const l=P.filter(q=>q.t===me&&!q.kp&&can(q)),[q,d]=near(B,l);if(q&&q!==ctl&&(dist(ctl,B)-d>(o?2.6:4)||!can(ctl))){ctl=q;swT=.6}}
   }
 const ctlHunt=t=>t===me?prs:US[t]&&US[t].prs,ctlIdle=t=>{const u=US[t]||{};return(t===me?hypot(inp.x,inp.z):hypot(u.ix||0,u.iz||0))<.14};
-/* TACKLE held: he hunts the ball by himself, cutting in on the goal side; the stick only shades it */
-function hunt(p){const o=B.own;if(!prs||p.act||o&&(o.t===p.t||o.kp))return false;const g=-dirOf(p.t)*L,m=o?dist(p,o):0,k=o?clamp((m-1.6)/5,0,.45):0,t=clamp(m/6,.05,.55),q=o?{x:lerp(o.x+o.vx*t,g,k*.35),z:lerp(o.z+o.vz*t,0,k*.35)}:meet(p),dx=q.x-p.x,dz=q.z-p.z,d=hypot(dx,dz)||1,s=hypot(inp.x,inp.z)>.3?.15:0;p.mx=dx/d*(1-s)+inp.x*s;p.mz=dz/d*(1-s)+inp.z*s;p.run=d>1?1:0;return true}
+/* TACKLE held: he presses. From afar he runs to cut the man off; close to him he drops into step on the goal side, eyes on the ball, and only then goes in, once, at a good moment. The stick keeps steering all the while */
+function hunt(p){const o=B.own;if(!prs||p.act||o&&(o.t===p.t||o.kp)){p.hd=0;return false}const mi=hypot(inp.x,inp.z);
+ if(!o){const q=meet(p),dx=q.x-p.x,dz=q.z-p.z,d=hypot(dx,dz)||1,s=mi>.3?.25:0;p.mx=dx/d*(1-s)+inp.x*s;p.mz=dz/d*(1-s)+inp.z*s;p.run=d>(p.run?.7:1.2)?1:0;return true}
+ const g=-dirOf(p.t)*L,m=dist(p,o);let ux=g-o.x,uz=-o.z*.8;const un=hypot(ux,uz)||1;ux/=un;uz/=un;
+ const rx=p.x-o.x,rz=p.z-o.z,sd=(rx*ux+rz*uz)/(m||1),t=clamp((m-TEKAN.jarak)/6,.04,.5);let x=o.x+o.vx*t+ux*TEKAN.jarak,z=o.z+o.vz*t+uz*TEKAN.jarak;
+ if(sd<.1&&m<2.4){const s=sign(rx*uz-rz*ux)||1,k=min(1,.5-sd*.6);x+=uz*s*.8*k;z-=ux*s*.8*k} // still behind him: round the shoulder, not through his back
+ const near=clamp((3.4-m)/1.8,0,1);let vx=o.vx*near+(x-p.x)*TEKAN.tarik,vz=o.vz*near+(z-p.z)*TEKAN.tarik;const cap=MOVE.sprint*(1-.06*near),v=hypot(vx,vz);if(v>cap){vx*=cap/v;vz*=cap/v}
+ if(mi>.25){const away=(inp.x*-rx+inp.z*-rz)/(mi*(m||1)),w=TEKAN.kemudi+(away<-.2?.3:0),k=cap/max(1,mi);vx=lerp(vx,inp.x*k,w);vz=lerp(vz,inp.z*k,w)}
+ const f=hypot(vx,vz);p.hv=[vx,vz];p.mx=f>.1?vx/f*min(1,f/3):0;p.mz=f>.1?vz/f*min(1,f/3):0;p.run=f>(p.run?3.2:3.9)?1:0;p.hd=m<(p.hd?3.8:3)?1:0;return true}
 /* a ball nobody has, close to him and with no opponent about to reach it: he goes and gets it, whatever the stick is doing, unless it is pulled right away from the ball */
 function kutip(p,m){if(B.own||B.shot>0||p.act||!can(p)||recv&&recv!==p&&recv.t===p.t&&recv.rt>0||p===B.last&&B.cd>.1)return null;const d=dist(p,B);if(d>KUTIP.jarak||B.y>1.6&&d>1.5)return null;const q=meet(p);if(q.t>1.5)return null;
  for(const f of foes(p))if(!f.kp&&can(f)&&hypot(f.x+f.vx*.2-q.x,f.z+f.vz*.2-q.z)/SPD<q.t+.12)return null;
@@ -5126,7 +5135,7 @@ const kiraMain=()=>{kira('main-'+['terus','kerjaya','latihan','lawan-kawan'][opt
 /* ===== 11-versi.js ===== */
 /* ---------- always the newest version ----------
    Phones keep an old copy of the page. While the menu is up the game asks the site for its version number; if that is newer, it opens the page again under a new address, which no old copy can answer. Never during a match, never twice for the same version */
-const VER='17.2';
+const VER='17.3';
 async function semakVersi(){if(!/github\.io$/.test(location.hostname)&&!LOCAL||mode!='menu'||net||!$('#dlg').hidden)return;try{const r=await fetch('versi.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();if(!/^\d+(\.\d+)+$/.test(v)||v===VER||QS.get('v')===v)return;const n=q=>q.split('.').reduce((a,b)=>a*1000+ +b,0);if(n(v)<=n(VER)||mode!='menu'||net||!$('#dlg').hidden)return;const u=new URL(location.href);u.searchParams.set('v',v);location.replace(u)}catch(e){}}
 semakVersi();document.addEventListener('visibilitychange',()=>{if(!document.hidden)semakVersi()});
 
